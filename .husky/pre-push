@@ -1,0 +1,2 @@
+node tools/validate-branch-name.cjs
+npm run build

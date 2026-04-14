@@ -1,0 +1,16 @@
+<footer class="app-footer" [ngClass]="footerClass">
+  <div class="app-footer__section app-footer__section--left">
+    <ng-content select="[footer-left]"></ng-content>
+  </div>
+  <div class="app-footer__section app-footer__section--center">
+    <ng-content select="[footer-center]"></ng-content>
+    <span class="app-footer__copy" i18n="@@footer.copy">&copy; {{ year }} {{ appName }}</span>
+  </div>
+  <div class="app-footer__section app-footer__section--right">
+    <ng-content select="[footer-right]"></ng-content>
+
+    @if (showPoweredBy) {
+    <span class="app-footer__powered-by">{{ poweredByText }}</span>
+    }
+  </div>
+</footer>

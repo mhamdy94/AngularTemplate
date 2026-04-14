@@ -1,0 +1,143 @@
+<nav class="app-navbar" [ngClass]="navClass()">
+  <div class="app-navbar__brand">
+    <ng-content select="[navbar-brand]"></ng-content>
+
+    @if (showBrand()) {
+    <span class="app-navbar__brand-name">
+      {{ brandText() }}
+    </span>
+    }
+  </div>
+
+  <ul class="app-navbar__list">
+    @for (item of items(); track trackByLabel($index, item)) {
+    <li class="app-navbar__item">
+      @if (hasChildren(item)) {
+      <button
+        type="button"
+        class="app-navbar__button"
+        [class.is-disabled]="item.disabled"
+        (click)="toggleGroup(item, $event)"
+      >
+        @if (showItemIcon(item)) {
+        <span class="app-navbar__icon">{{ item.icon }}</span>
+        }
+
+        <span class="app-navbar__label">
+          {{ itemLabel(item) }}
+        </span>
+
+        <span class="app-navbar__caret" aria-hidden="true">
+          {{ groupCaret(item) }}
+        </span>
+
+        @if (hasBadge(item)) {
+        <span class="app-navbar__badge" [ngClass]="item.badgeClass">
+          {{ item.badge }}
+        </span>
+        }
+      </button>
+
+      @if (isGroupOpen(item)) {
+      <ul class="app-navbar__dropdown">
+        @for (child of item.children; track trackByLabel($index, child)) {
+        <li>
+          @if (hasExternalUrl(child)) {
+          <a
+            class="app-navbar__dropdown-item"
+            [class.is-disabled]="child.disabled"
+            [href]="child.externalUrl"
+            [target]="itemTarget(child)"
+            (click)="onItemClick(child, $event); closeGroup()"
+          >
+            @if (showItemIcon(child)) {
+            <span class="app-navbar__icon">{{ child.icon }}</span>
+            }
+
+            <span class="app-navbar__label">
+              {{ itemLabel(child) }}
+            </span>
+
+            @if (hasBadge(child)) {
+            <span class="app-navbar__badge" [ngClass]="child.badgeClass">
+              {{ child.badge }}
+            </span>
+            }
+          </a>
+          } @else {
+          <a
+            [routerLink]="child.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: itemExact(child) }"
+            class="app-navbar__dropdown-item"
+            [class.is-disabled]="child.disabled"
+            (click)="onItemClick(child, $event); closeGroup()"
+          >
+            @if (showItemIcon(child)) {
+            <span class="app-navbar__icon">{{ child.icon }}</span>
+            }
+
+            <span class="app-navbar__label">
+              {{ itemLabel(child) }}
+            </span>
+
+            @if (hasBadge(child)) {
+            <span class="app-navbar__badge" [ngClass]="child.badgeClass">
+              {{ child.badge }}
+            </span>
+            }
+          </a>
+          }
+        </li>
+        }
+      </ul>
+      } } @else { @if (hasExternalUrl(item)) {
+      <a
+        class="app-navbar__link"
+        [class.is-disabled]="item.disabled"
+        [href]="item.externalUrl"
+        [target]="itemTarget(item)"
+        (click)="onItemClick(item, $event); closeGroup()"
+      >
+        @if (showItemIcon(item)) {
+        <span class="app-navbar__icon">{{ item.icon }}</span>
+        }
+
+        <span class="app-navbar__label">
+          {{ itemLabel(item) }}
+        </span>
+
+        @if (hasBadge(item)) {
+        <span class="app-navbar__badge" [ngClass]="item.badgeClass">
+          {{ item.badge }}
+        </span>
+        }
+      </a>
+      } @else {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: itemExact(item) }"
+        class="app-navbar__link"
+        [class.is-disabled]="item.disabled"
+        (click)="onItemClick(item, $event); closeGroup()"
+      >
+        @if (showItemIcon(item)) {
+        <span class="app-navbar__icon">{{ item.icon }}</span>
+        }
+
+        <span class="app-navbar__label">
+          {{ itemLabel(item) }}
+        </span>
+
+        @if (hasBadge(item)) {
+        <span class="app-navbar__badge" [ngClass]="item.badgeClass">
+          {{ item.badge }}
+        </span>
+        }
+      </a>
+      } }
+    </li>
+    }
+  </ul>
+</nav>

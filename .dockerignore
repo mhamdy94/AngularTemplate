@@ -1,0 +1,33 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+out-tsc
+.angular
+coverage
+
+# Logs
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Env files (inject via CI/secrets instead)
+.env
+.env.*
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# CI
+.github
+
+# Git
+.git
+.gitignore
+
+# Not needed inside image (keeps context smaller)
+README.md

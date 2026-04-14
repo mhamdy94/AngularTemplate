@@ -1,0 +1,319 @@
+<div class="sc-page">
+
+  <!-- ── Page heading ─────────────────────────────────────────── -->
+  <header class="sc-page__header">
+    <h1 class="sc-page__title">UI Components</h1>
+    <p class="sc-page__subtitle">A complete showcase of every component in this design system.</p>
+  </header>
+
+  <!-- ── Tab bar ──────────────────────────────────────────────── -->
+  <nav class="sc-tabs" role="tablist" aria-label="Component categories">
+    @for (tab of tabs; track tab.id) {
+      <button
+        type="button"
+        role="tab"
+        class="sc-tabs__btn"
+        [class.sc-tabs__btn--active]="isActive(tab.id)"
+        [attr.aria-selected]="isActive(tab.id)"
+        (click)="setTab(tab.id)"
+      >{{ tab.label }}</button>
+    }
+  </nav>
+
+  <!-- ── Tab panels ────────────────────────────────────────────── -->
+  <div class="sc-panels">
+
+    <!-- ══════════════════════════════════════════════════════════
+         BUTTONS & BADGES
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('buttons')) {
+
+      <!-- Button — intents -->
+      <section class="sc-section">
+        <h2 class="sc-section__title">Button — intents</h2>
+        <div class="sc-row__items">
+          @for (color of intentColors; track color) {
+            <app-button variant="solid" [color]="color">
+              {{ color | titlecase }}
+            </app-button>
+          }
+        </div>
+      </section>
+
+      <!-- Button — variants -->
+      <section class="sc-section">
+        <h2 class="sc-section__title">Button — variants</h2>
+        <div class="sc-row__items">
+          @for (variant of buttonVariants; track variant) {
+            <app-button [variant]="variant" color="primary">
+              {{ variant }}
+            </app-button>
+          }
+        </div>
+      </section>
+
+      <!-- Button — sizes & loading -->
+      <section class="sc-section">
+        <h2 class="sc-section__title">Button — sizes &amp; loading</h2>
+        <div class="sc-row__items sc-row__items--baseline">
+          @for (size of buttonSizes; track size) {
+            <app-button variant="solid" color="primary" [size]="size">
+              Size {{ size }}
+            </app-button>
+          }
+          <app-button
+            variant="solid"
+            color="primary"
+            [loading]="loadingBtn()"
+            (click)="triggerLoading()"
+          >Loading</app-button>
+          <app-button
+            variant="outline"
+            color="neutral"
+            [loading]="loadingOutline()"
+          >Loading</app-button>
+        </div>
+      </section>
+
+      <!-- Badge — intents × variants -->
+      <section class="sc-section">
+        <h2 class="sc-section__title">Badge — intents &times; variants</h2>
+        <div class="sc-badge-grid">
+          @for (intent of badgeIntents; track intent) {
+            @for (variant of badgeVariants; track variant) {
+              <app-badge [intent]="intent" [variant]="variant">
+                {{ intent }} {{ variant }}
+              </app-badge>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+         FORM CONTROLS
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('forms')) {
+      <section class="sc-section">
+        <h2 class="sc-section__title">Form Fields</h2>
+        <form [formGroup]="demoForm" class="sc-form" (ngSubmit)="submitForm()">
+
+          <form-field label="Full Name" inputId="demo-name" [required]="true"
+            hint="At least 3 characters" [control]="nameControl">
+            <form-input inputId="demo-name" formControlName="name"
+              placeholder="John Doe" className="form-field__input"></form-input>
+          </form-field>
+
+          <form-field label="Email Address" inputId="demo-email" [required]="true"
+            [control]="emailControl">
+            <form-input inputId="demo-email" formControlName="email"
+              inputType="email" placeholder="john@example.com"
+              className="form-field__input"></form-input>
+          </form-field>
+
+          <form-field label="Role" inputId="demo-role" [required]="true" [control]="roleControl">
+            <form-select formControlName="role" placeholder="Select a role…"
+              [options]="roleOptions" optionValueKey="value" optionLabelKey="label"
+              [label]="''" [hideLabel]="true"></form-select>
+          </form-field>
+
+          <form-field label="Message" inputId="demo-message" [control]="messageControl">
+            <form-input inputId="demo-message" formControlName="message"
+              controlType="textarea" placeholder="Optional message…"
+              className="form-field__input"></form-input>
+          </form-field>
+
+          <div class="sc-row__items">
+            <app-button type="submit" variant="solid" color="primary">Submit</app-button>
+            <app-button type="button" variant="outline" color="neutral"
+              (click)="demoForm.reset()">Reset</app-button>
+          </div>
+
+          @if (formSubmitted()) {
+            <p class="sc-form__success">
+              <icon icon-name="check-circle" width="16" height="16"></icon>
+              Form submitted — {{ demoForm.valid ? 'valid ✓' : 'invalid ✗' }}
+            </p>
+          }
+        </form>
+      </section>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+         FEEDBACK
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('feedback')) {
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Alert Cards</h2>
+        <div class="sc-stack">
+          @if (showDangerAlert()) {
+            <alert-card title="Danger alert"
+              description="Something went critically wrong."
+              severity="danger" [dismissible]="true"
+              (dismiss)="showDangerAlert.set(false)"></alert-card>
+          }
+          @if (showWarningAlert()) {
+            <alert-card title="Warning alert"
+              description="This action may have unintended side-effects."
+              severity="warning" [dismissible]="true"
+              (dismiss)="showWarningAlert.set(false)"></alert-card>
+          }
+          @if (showInfoAlert()) {
+            <alert-card title="Info alert"
+              description="Your session will expire in 10 minutes."
+              severity="info" [dismissible]="true"
+              (dismiss)="showInfoAlert.set(false)"></alert-card>
+          }
+          @if (!showDangerAlert() && !showWarningAlert() && !showInfoAlert()) {
+            <div>
+              <app-button variant="outline" color="neutral"
+                (click)="showDangerAlert.set(true); showWarningAlert.set(true); showInfoAlert.set(true)">
+                Reset alerts
+              </app-button>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Empty State</h2>
+        <div class="sc-empty-wrap">
+          <app-empty-state title="No results found"
+            description="Try adjusting your filters or create a new entry."
+            actionLabel="Create New"></app-empty-state>
+        </div>
+      </section>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+         DATA DISPLAY
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('data')) {
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Cards</h2>
+        <div class="sc-cards-grid">
+          <card variant="elevated" title="Elevated Card" subtitle="Default variant">
+            <p card-content>This card has a shadow and lifts on hover.</p>
+          </card>
+          <card variant="outlined" title="Outlined Card" subtitle="Border variant">
+            <p card-content>This card uses a border instead of a shadow.</p>
+          </card>
+          <card variant="flat" title="Flat Card" subtitle="No border or shadow">
+            <p card-content>A flat surface — useful for subtle grouping.</p>
+          </card>
+          <card variant="elevated" title="Clickable Card" [clickable]="true">
+            <p card-content>Click anywhere on this card to trigger an action.</p>
+          </card>
+        </div>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Pagination</h2>
+        <pagination [pageInfo]="currentPageInfo()" [showPageSize]="true"
+          [showFirstLast]="true" (pageChange)="onPageChange($event)"></pagination>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Icon Gallery</h2>
+        <div class="sc-icon-grid">
+          @for (name of iconSamples; track name) {
+            <div class="sc-icon-cell" [appTooltip]="name" tooltipPosition="top">
+              <icon [icon-name]="name" width="22" height="22"></icon>
+              <span class="sc-icon-cell__label">{{ name }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+         NAVIGATION
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('navigation')) {
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Breadcrumb</h2>
+        <breadcrumb [items]="breadcrumbItems" separator="›"></breadcrumb>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Breadcrumb — custom separator</h2>
+        <breadcrumb [items]="breadcrumbItems" separator="/"></breadcrumb>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Breadcrumb — single item</h2>
+        <breadcrumb [items]="[{ label: 'Dashboard' }]"></breadcrumb>
+      </section>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+         OVERLAYS
+    ══════════════════════════════════════════════════════════════ -->
+    @if (isActive('overlays')) {
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Modal</h2>
+        <div class="sc-row__items">
+          <app-button variant="solid" color="primary" (click)="openModal()">Open Modal</app-button>
+          <app-button variant="outline" color="danger" (click)="openConfirmModal()">Confirm Modal</app-button>
+        </div>
+
+        <app-modal [open]="modalOpen()"
+          [options]="{ title: 'Component Showcase Modal',
+            description: 'Demo modal. Closes on backdrop, ESC, or ×.',
+            size: 'md', heroIcon: 'information-circle', heroTone: 'brand',
+            primaryLabel: 'Got it', secondaryLabel: 'Cancel' }"
+          (openChange)="modalOpen.set($event)"
+          (primary)="closeModal()" (secondary)="closeModal()">
+          <p>Project any content inside the modal body slot.</p>
+        </app-modal>
+
+        <app-modal [open]="confirmModalOpen()"
+          [options]="{ title: 'Delete record?', description: 'This action cannot be undone.',
+            size: 'sm', heroIcon: 'trash', heroTone: 'danger',
+            primaryLabel: 'Delete', primaryColor: 'danger', secondaryLabel: 'Cancel' }"
+          (openChange)="confirmModalOpen.set($event)"
+          (primary)="closeConfirmModal()" (secondary)="closeConfirmModal()">
+        </app-modal>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Tooltip</h2>
+        <div class="sc-row__items">
+          <app-button variant="outline" color="neutral" appTooltip="Top" tooltipPosition="top">Top</app-button>
+          <app-button variant="outline" color="neutral" appTooltip="Right" tooltipPosition="right">Right</app-button>
+          <app-button variant="outline" color="neutral" appTooltip="Bottom" tooltipPosition="bottom">Bottom</app-button>
+          <app-button variant="outline" color="neutral" appTooltip="Left" tooltipPosition="left">Left</app-button>
+        </div>
+      </section>
+
+      <section class="sc-section">
+        <h2 class="sc-section__title">Dropdown</h2>
+        <div class="sc-dropdown">
+          <app-button variant="outline" color="neutral" (click)="toggleDropdown()">
+            Actions
+            <icon [icon-name]="dropdownOpen() ? 'chevron-up' : 'chevron-down'" width="14" height="14"></icon>
+          </app-button>
+          @if (dropdownOpen()) {
+            <ul class="sc-dropdown__menu" role="menu">
+              <li role="menuitem" class="sc-dropdown__item" (click)="closeDropdown()">
+                <icon icon-name="pencil" width="14" height="14"></icon> Edit
+              </li>
+              <li role="menuitem" class="sc-dropdown__item" (click)="closeDropdown()">
+                <icon icon-name="document-duplicate" width="14" height="14"></icon> Duplicate
+              </li>
+              <li role="separator" class="sc-dropdown__divider"></li>
+              <li role="menuitem" class="sc-dropdown__item sc-dropdown__item--danger" (click)="closeDropdown()">
+                <icon icon-name="trash" width="14" height="14"></icon> Delete
+              </li>
+            </ul>
+          }
+        </div>
+      </section>
+    }
+
+  </div><!-- /sc-panels -->
+</div>

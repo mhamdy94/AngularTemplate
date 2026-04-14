@@ -1,0 +1,23 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-header__title-block {
+  display: grid;
+  gap: 10px;
+}
+
+.page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-header__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}

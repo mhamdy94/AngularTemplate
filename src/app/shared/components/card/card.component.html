@@ -1,0 +1,44 @@
+<article class="app-card-root" [ngClass]="hostClasses()">
+  @if (hasMedia) {
+    <div class="app-card__media" [ngClass]="mediaClass()">
+      <ng-content select="[card-media]"></ng-content>
+    </div>
+  }
+
+  <!-- Header -->
+  @if (hasHeader) {
+    <header class="app-card__header" [ngClass]="headerClass()">
+      @if (hasProjectedHeader) {
+        <ng-content select="[card-header]"></ng-content>
+      } @else {
+        <div class="app-card__header-text">
+          @if (title()) {
+            <h3 class="app-card__title">
+              {{ title() }}
+            </h3>
+          }
+          @if (subtitle()) {
+            <p class="app-card__subtitle">
+              {{ subtitle() }}
+            </p>
+          }
+        </div>
+      }
+    </header>
+  }
+
+  <!-- Main content -->
+  <section class="app-card__content" [ngClass]="contentClass()">
+    @if (hasProjectedContent) {
+      <ng-content select="[card-content]"></ng-content>
+    } @else {
+      <ng-content></ng-content>
+    }
+  </section>
+
+  @if (hasFooter) {
+    <footer class="app-card__footer" [ngClass]="footerClass()">
+      <ng-content select="[card-footer]"></ng-content>
+    </footer>
+  }
+</article>

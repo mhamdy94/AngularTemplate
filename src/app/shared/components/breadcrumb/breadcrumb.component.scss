@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.app-breadcrumb-wrapper {
+  width: 100%;
+}
+
+/* Root list */
+.app-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--app-breadcrumb-font-size, 0.875rem);
+  color: var(--app-breadcrumb-color, #6b7280);
+}
+
+.app-breadcrumb__list {
+  padding: 0;
+  margin: 0;
+}
+
+/* Item */
+.app-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Links / text */
+.app-breadcrumb__link,
+.app-breadcrumb__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-breadcrumb-gap, 0.25rem);
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.app-breadcrumb__link {
+  cursor: pointer;
+}
+
+.app-breadcrumb__link:hover {
+  color: var(--app-breadcrumb-hover-color, #111827);
+  text-decoration: underline;
+}
+
+/* Current item */
+.app-breadcrumb__item--current .app-breadcrumb__link,
+.app-breadcrumb__item--current .app-breadcrumb__text {
+  font-weight: 500;
+  color: var(--app-breadcrumb-current-color, #111827);
+  text-decoration: none;
+}
+
+/* Separator */
+.app-breadcrumb__separator {
+  margin: 0 0.35rem;
+  color: var(--app-breadcrumb-separator-color, #9ca3af);
+}
+
+/* Icon & label */
+.app-breadcrumb__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--app-breadcrumb-icon-size, 1rem);
+}
+
+.app-breadcrumb__label {
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .app-breadcrumb {
+    font-size: 0.8rem;
+  }
+}

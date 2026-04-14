@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-color-bg: theme('colors.surface.DEFAULT');
+    --app-color-bg-muted: theme('colors.surface.muted');
+    --app-color-bg-card: theme('colors.surface.card');
+    --app-color-border: theme('colors.surface.border');
+    --app-color-text: theme('colors.text.DEFAULT');
+    --app-color-text-muted: theme('colors.text.muted');
+    --app-color-brand-primary: theme('colors.brand.primary.DEFAULT');
+    --app-color-brand-primary-foreground: theme('colors.brand.primary.foreground');
+    --app-color-brand-primary-emphasis: theme('colors.brand.primary.emphasis');
+    --app-color-brand-primary-muted: theme('colors.brand.primary.muted');
+    --app-color-brand-secondary: theme('colors.brand.secondary.DEFAULT');
+    --app-color-brand-secondary-foreground: theme('colors.brand.secondary.foreground');
+    --app-color-brand-secondary-emphasis: theme('colors.brand.secondary.emphasis');
+    --app-color-brand-secondary-muted: theme('colors.brand.secondary.muted');
+    --app-color-brand-neutral: theme('colors.brand.neutral.DEFAULT');
+    --app-color-brand-neutral-foreground: theme('colors.brand.neutral.foreground');
+    --app-color-brand-neutral-emphasis: theme('colors.brand.neutral.emphasis');
+    --app-color-brand-neutral-muted: theme('colors.brand.neutral.muted');
+    --app-color-danger: theme('colors.state.danger.DEFAULT');
+    --app-color-danger-emphasis: theme('colors.state.danger.emphasis');
+    --app-color-danger-muted: theme('colors.state.danger.muted');
+    --app-color-danger-contrast: theme('colors.state.danger.contrast');
+    --app-color-success: theme('colors.state.success.DEFAULT');
+    --app-font-body: theme('fontFamily.sans');
+    --app-font-display: theme('fontFamily.display');
+    --app-font-size-body: theme('fontSize.body[0]');
+    --app-font-size-body-lg: theme('fontSize.body-lg[0]');
+    --app-font-size-heading-md: theme('fontSize.heading-md[0]');
+  }
+
+  :root {
+    /* Button tokens */
+    --app-btn-radius: 999px;
+    --app-btn-gap: 0.4rem;
+    --app-btn-border-width: 1px;
+    --app-btn-font-weight: 500;
+    --app-btn-font-size: 0.875rem;
+    --app-btn-line-height: 1.25rem;
+    --app-btn-transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease,
+      box-shadow 120ms ease, transform 80ms ease;
+    --app-btn-spinner-color-light: rgba(255, 255, 255, 0.6);
+    --app-btn-spinner-color-dark: rgba(55, 65, 81, 0.7);
+    --app-btn-disabled-opacity: 0.6;
+    --app-btn-size-xs-padding: 0.2rem 0.6rem;
+    --app-btn-size-xs-font-size: 0.75rem;
+    --app-btn-size-sm-padding: 0.3rem 0.75rem;
+    --app-btn-size-sm-font-size: 0.8rem;
+    --app-btn-size-md-padding: 0.45rem 1rem;
+    --app-btn-size-md-font-size: 0.875rem;
+    --app-btn-size-lg-padding: 0.6rem 1.25rem;
+    --app-btn-size-lg-font-size: 0.95rem;
+
+    /* Card tokens */
+    --app-card-bg: var(--app-color-bg-card, #ffffff);
+    --app-card-fg: var(--app-color-text, #0f172a);
+    --app-card-radius: 0.75rem;
+    --app-card-border-color: transparent;
+    --app-card-outline-color: rgba(148, 163, 184, 0.7);
+    --app-card-outline-hover-color: rgba(37, 99, 235, 0.7);
+    --app-card-flat-border-color: transparent;
+    --app-card-shadow-elevated: 0 1px 3px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.06);
+    --app-card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.15);
+    --app-card-hover-translate: -1px;
+    --app-card-disabled-opacity: 0.6;
+    --app-card-section-spacing: 0.75rem;
+    --app-card-header-gap: 0.5rem;
+    --app-card-title-size: 0.95rem;
+    --app-card-subtitle-size: 0.8rem;
+    --app-card-subtitle-color: var(--app-color-text-muted, #6b7280);
+    --app-card-footer-gap: 0.5rem;
+    --app-card-padding-none: 0;
+    --app-card-padding-sm: 0.75rem;
+    --app-card-padding-md: 1rem;
+    --app-card-padding-lg: 1.5rem;
+
+    /* Data table tokens */
+    --app-dt-text-color: var(--app-color-text, #0f172a);
+    --app-dt-cell-padding: 0.5rem;
+    --app-dt-header-bg: var(--app-color-bg-muted, #f3f4f6);
+    --app-dt-header-color: var(--app-color-text, #0f172a);
+    --app-dt-border-color: var(--app-color-border, #e5e7eb);
+    --app-dt-row-hover-bg: rgba(148, 163, 184, 0.15);
+    --app-dt-group-font-size: 1.125rem;
+    --app-dt-group-font-weight: 600;
+    --app-dt-spinner-color: var(--app-color-brand-neutral-emphasis, #94a3b8);
+    --app-dt-checkbox-bg: #e5e7eb;
+    --app-dt-checkbox-opacity: 0.8;
+    --app-dt-action-btn-bg: #f8fafc;
+    --app-dt-action-btn-border: #d1d5db;
+    --app-dt-action-btn-color: inherit;
+    --app-dt-action-icon-bg: transparent;
+    --app-dt-action-icon-border: transparent;
+    --app-dt-tag-border: #cbd5f5;
+    --app-dt-tag-bg: transparent;
+    --app-dt-tag-color: #1d4ed8;
+    --app-dt-tag-array-bg: #eef2ff;
+    --app-dt-tag-array-color: #1d4ed8;
+    --app-dt-tag-radius: 9999px;
+    --app-dt-check-color: #16a34a;
+    --app-dt-slide-toggle-track: #d1d5db;
+    --app-dt-slide-toggle-thumb: #ffffff;
+    --app-dt-slide-toggle-active: var(--app-color-brand-primary, #2563eb);
+    --app-dt-stat-label-color: #6b7280;
+    --app-dt-focus-outline: var(--app-color-brand-primary, #2563eb);
+
+    /* Pagination tokens */
+    --app-pagination-gap: 0.75rem;
+    --app-pagination-color: #4b5563;
+    --app-pagination-muted: #6b7280;
+    --app-pagination-btn-bg: #ffffff;
+    --app-pagination-btn-border: #e5e7eb;
+    --app-pagination-btn-color: #4b5563;
+    --app-pagination-btn-radius: 999px;
+    --app-pagination-btn-min-width: 2rem;
+    --app-pagination-btn-height: 2rem;
+    --app-pagination-btn-font-size: 0.8rem;
+    --app-pagination-btn-hover-bg: #eff6ff;
+    --app-pagination-btn-hover-border: #bfdbfe;
+    --app-pagination-btn-hover-color: #1d4ed8;
+    --app-pagination-btn-current-bg: #1d4ed8;
+    --app-pagination-btn-current-color: #ffffff;
+    --app-pagination-btn-disabled-opacity: 0.5;
+    --app-pagination-select-border: #d1d5db;
+    --app-pagination-select-bg: #ffffff;
+    --app-pagination-nav-disabled-opacity: 0.6;
+    --app-pagination-btn-sm-min-width: 1.7rem;
+    --app-pagination-btn-sm-height: 1.7rem;
+    --app-pagination-btn-sm-font-size: 0.75rem;
+    --app-pagination-btn-lg-min-width: 2.4rem;
+    --app-pagination-btn-lg-height: 2.4rem;
+    --app-pagination-btn-lg-font-size: 0.9rem;
+
+    /* Breadcrumb tokens */
+    --app-breadcrumb-font-size: 0.875rem;
+    --app-breadcrumb-color: var(--app-color-text-muted, #6b7280);
+    --app-breadcrumb-current-color: var(--app-color-text, #111827);
+    --app-breadcrumb-hover-color: var(--app-color-text, #111827);
+    --app-breadcrumb-separator-color: var(--app-color-border, #9ca3af);
+    --app-breadcrumb-gap: 0.25rem;
+    --app-breadcrumb-icon-size: 1rem;
+
+    /* Datepicker tokens */
+    --app-datepicker-font-size: 0.875rem;
+    --app-datepicker-color: var(--app-color-text, #111827);
+    --app-datepicker-label-color: var(--app-color-text, #111827);
+    --app-datepicker-label-gap: 0.25rem;
+    --app-datepicker-required-color: var(--app-color-danger, #ef4444);
+    --app-datepicker-input-padding: 0.35rem 0.65rem;
+    --app-datepicker-input-radius: 0.375rem;
+    --app-datepicker-input-border: 1px solid var(--app-color-border, #d1d5db);
+    --app-datepicker-input-bg: #ffffff;
+    --app-datepicker-input-color: var(--app-color-text, #111827);
+    --app-datepicker-focus-border: var(--app-color-brand-primary, #3b82f6);
+    --app-datepicker-focus-shadow: 0 0 0 1px rgba(191, 219, 254, 1);
+    --app-datepicker-disabled-bg: #f9fafb;
+    --app-datepicker-disabled-color: #9ca3af;
+    --app-datepicker-clear-color: #9ca3af;
+    --app-datepicker-clear-hover-color: #6b7280;
+    --app-datepicker-range-gap: 0.5rem;
+    --app-datepicker-range-separator-color: #6b7280;
+
+    /* Upload tokens */
+    --app-upload-label-color: var(--app-color-text, #111827);
+    --app-upload-grid-gap: 1rem;
+    --app-upload-dropzone-border: 1px dashed #d1d5db;
+    --app-upload-dropzone-radius: 0.5rem;
+    --app-upload-dropzone-bg: #f9fafb;
+    --app-upload-dropzone-hover-border: #3b82f6;
+    --app-upload-dropzone-hover-bg: #eff6ff;
+    --app-upload-dropzone-disabled-opacity: 0.6;
+    --app-upload-icon-size: 1.5rem;
+    --app-upload-title-color: var(--app-color-text, #111827);
+    --app-upload-subtitle-color: #6b7280;
+    --app-upload-browse-border: 1px solid #d1d5db;
+    --app-upload-browse-bg: #ffffff;
+    --app-upload-browse-hover-bg: #f3f4f6;
+    --app-upload-row-border-radius: 0.375rem;
+    --app-upload-row-padding: 0.4rem 0.6rem;
+    --app-upload-row-bg: #f9fafb;
+    --app-upload-row-border: 1px solid transparent;
+    --app-upload-remove-color: #6b7280;
+    --app-upload-remove-hover-color: #111827;
+    --app-upload-empty-color: #9ca3af;
+    --app-upload-status-pending-border: #e5e7eb;
+    --app-upload-status-uploading-border: #93c5fd;
+    --app-upload-status-success-border: #bbf7d0;
+    --app-upload-status-success-bg: #ecfdf5;
+    --app-upload-status-warning-border: #facc15;
+    --app-upload-status-warning-bg: #fefce8;
+    --app-upload-status-warning-text: #854d0e;
+    --app-upload-status-error-border: #f87171;
+    --app-upload-status-error-bg: #fef2f2;
+    --app-upload-status-error-text: #b91c1c;
+
+    /* Validation tokens */
+    --app-form-error-color: var(--app-color-danger, #dc2626);
+    --app-form-error-font-size: 0.875rem;
+
+    /* Header tokens */
+    --app-header-height: 4rem;
+    --app-header-bg: var(--app-color-bg-card, #ffffff);
+    --app-header-border-color: var(--app-color-border, #e2e8f0);
+    --app-header-text-color: var(--app-color-text, #0f172a);
+    --app-header-padding: 0 1.5rem;
+    --app-header-gap: 1rem;
+
+    /* Footer tokens */
+    --app-footer-height: 3rem;
+    --app-footer-bg: var(--app-color-bg-card, #ffffff);
+    --app-footer-border-color: var(--app-color-border, #e2e8f0);
+    --app-footer-text-color: #64748b;
+    --app-footer-font-size: 0.75rem;
+    --app-footer-gap: 0.5rem;
+
+    /* Navbar tokens */
+    --app-navbar-height: 3rem;
+    --app-navbar-bg: var(--app-color-bg-card, #ffffff);
+    --app-navbar-border-color: var(--app-color-border, #e2e8f0);
+    --app-navbar-text-color: #475569;
+    --app-navbar-link-hover-color: var(--app-color-brand-primary, #1d4ed8);
+    --app-navbar-link-active-color: var(--app-color-brand-primary, #1d4ed8);
+    --app-navbar-badge-bg: #e2e8f0;
+    --app-navbar-badge-color: #475569;
+    --app-navbar-dropdown-bg: #ffffff;
+    --app-navbar-dropdown-border-color: #e2e8f0;
+    --app-navbar-dropdown-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    --app-navbar-dropdown-hover-bg: #f8fafc;
+
+    /* Language switcher tokens */
+    --app-lang-switch-gap: 0.5rem;
+    --app-lang-switch-font-weight: 600;
+    --app-lang-switch-active-bg: var(--app-color-brand-primary, #2563eb);
+    --app-lang-switch-active-color: #ffffff;
+    --app-lang-switch-active-border: var(--app-color-brand-primary, #2563eb);
+    --app-lang-switch-inactive-bg: #ffffff;
+    --app-lang-switch-inactive-color: #0f172a;
+    --app-lang-switch-inactive-border: #e2e8f0;
+
+    /* Sidebar tokens */
+    --app-sidebar-bg: var(--app-color-bg-card, #ffffff);
+    --app-sidebar-border-color: var(--app-color-border, #e2e8f0);
+    --app-sidebar-text-color: #475569;
+    --app-sidebar-font-size: 0.875rem;
+    --app-sidebar-header-border-color: #f1f5f9;
+    --app-sidebar-header-padding: 0.75rem 1rem;
+    --app-sidebar-toggle-border: #e2e8f0;
+    --app-sidebar-toggle-color: #64748b;
+    --app-sidebar-toggle-hover-bg: #f8fafc;
+    --app-sidebar-nav-padding: 0.5rem;
+    --app-sidebar-link-bg: transparent;
+    --app-sidebar-link-hover-bg: #f8fafc;
+    --app-sidebar-link-active-bg: #e2e8f0;
+    --app-sidebar-link-active-color: #0f172a;
+    --app-sidebar-section-color: #94a3b8;
+    --app-sidebar-badge-bg: #e2e8f0;
+    --app-sidebar-badge-color: #475569;
+    --app-sidebar-children-border: #e2e8f0;
+
+    /* Footer/right rail tokens */
+    --app-footer-section-gap: 0.5rem;
+  }
+
+  body {
+    font-family: var(--app-font-body);
+    font-size: var(--app-font-size-body);
+    background-color: var(--app-color-bg);
+    color: var(--app-color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--app-font-display);
+    color: var(--app-color-text);
+  }
+}

@@ -1,0 +1,1 @@
+export type { PageInfo, PaginatedResponse } from '../../../models/pagination.model';

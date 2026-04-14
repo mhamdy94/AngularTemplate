@@ -1,0 +1,54 @@
+@if (isLinkMode()) { @if (routerLink()) {
+<a
+  class="app-btn-root"
+  [ngClass]="hostClasses()"
+  [routerLink]="routerLink()"
+  [attr.aria-disabled]="ariaDisabled()"
+  [attr.aria-label]="ariaLabel()"
+  (click)="handleDisabledClick($event)"
+>
+  <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+</a>
+} @else {
+<a
+  class="app-btn-root"
+  [ngClass]="hostClasses()"
+  [href]="href()"
+  [target]="target()"
+  [rel]="rel()"
+  [attr.aria-disabled]="ariaDisabled()"
+  [attr.aria-label]="ariaLabel()"
+  (click)="handleDisabledClick($event)"
+>
+  <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+</a>
+} } @else {
+<button
+  class="app-btn-root"
+  [ngClass]="hostClasses()"
+  [attr.type]="type()"
+  [disabled]="isDisabledComputed()"
+  [attr.aria-busy]="ariaBusy()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <ng-container *ngTemplateOutlet="innerContent"></ng-container>
+</button>
+}
+
+<ng-template #innerContent>
+  @if (loading()) {
+  <span class="app-btn__spinner" aria-hidden="true"></span>
+  }
+
+  <span class="app-btn__icon app-btn__icon--left">
+    <ng-content select="[btn-icon-left]"></ng-content>
+  </span>
+
+  <span class="app-btn__label">
+    <ng-content></ng-content>
+  </span>
+
+  <span class="app-btn__icon app-btn__icon--right">
+    <ng-content select="[btn-icon-right]"></ng-content>
+  </span>
+</ng-template>

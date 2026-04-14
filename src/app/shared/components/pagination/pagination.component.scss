@@ -1,0 +1,115 @@
+:host {
+  display: block;
+}
+
+.app-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--app-pagination-gap, 0.75rem);
+  font-size: 0.875rem;
+  color: var(--app-pagination-color, #4b5563);
+  width: 100%;
+}
+
+.app-pagination__summary {
+  font-size: 0.75rem;
+  color: var(--app-pagination-muted, #6b7280);
+  margin-right: auto;
+}
+
+.app-pagination__page-size {
+  margin-left: auto;
+  display: flex;
+}
+
+.app-pagination__page-size-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.app-pagination__page-size-label select {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--app-pagination-select-border, #d1d5db);
+  background-color: var(--app-pagination-select-bg, #ffffff);
+  font-size: 0.8rem;
+}
+
+.app-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline: auto;
+}
+
+.app-pagination__nav--disabled {
+  opacity: var(--app-pagination-nav-disabled-opacity, 0.6);
+}
+
+.app-pagination__btn {
+  min-width: var(--app-pagination-btn-min-width, 2rem);
+  height: var(--app-pagination-btn-height, 2rem);
+  padding: 0 0.5rem;
+  border-radius: var(--app-pagination-btn-radius, 999px);
+  border: 1px solid transparent;
+  background-color: var(--app-pagination-btn-bg, #ffffff);
+  color: var(--app-pagination-btn-color, #4b5563);
+  font-size: var(--app-pagination-btn-font-size, 0.8rem);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.app-pagination__btn--size-sm {
+  min-width: var(--app-pagination-btn-sm-min-width, 1.7rem);
+  height: var(--app-pagination-btn-sm-height, 1.7rem);
+  font-size: var(--app-pagination-btn-sm-font-size, 0.75rem);
+}
+
+.app-pagination__btn--size-lg {
+  min-width: var(--app-pagination-btn-lg-min-width, 2.4rem);
+  height: var(--app-pagination-btn-lg-height, 2.4rem);
+  font-size: var(--app-pagination-btn-lg-font-size, 0.9rem);
+}
+
+.app-pagination__btn--icon {
+  padding-inline: 0.4rem;
+}
+.app-pagination__btn--page {
+  border-color: var(--app-pagination-btn-border, #e5e7eb);
+}
+
+.app-pagination__btn--page:hover:not(:disabled),
+.app-pagination__btn--icon:hover:not(:disabled) {
+  background-color: var(--app-pagination-btn-hover-bg, #eff6ff);
+  border-color: var(--app-pagination-btn-hover-border, #bfdbfe);
+  color: var(--app-pagination-btn-hover-color, #1d4ed8);
+}
+
+.app-pagination__btn--current {
+  background-color: var(--app-pagination-btn-current-bg, #1d4ed8);
+  border-color: var(--app-pagination-btn-current-bg, #1d4ed8);
+  color: var(--app-pagination-btn-current-color, #ffffff);
+}
+
+.app-pagination__btn:disabled {
+  opacity: var(--app-pagination-btn-disabled-opacity, 0.5);
+  cursor: default;
+}
+.app-pagination__ellipsis {
+  padding-inline: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .app-pagination {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .app-pagination__page-size {
+    justify-self: center;
+  }
+}

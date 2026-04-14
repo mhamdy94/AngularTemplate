@@ -1,0 +1,32 @@
+<header class="page-header">
+  <div class="page-header__title-block">
+    @if (showBackButton()) {
+      @if (useBackRouterLink()) {
+        <a
+          class="page-header__back"
+          [routerLink]="backRouterLink()"
+          [attr.aria-label]="backAriaLabel() | translate"
+        >
+          <ng-content select="[page-header-back-icon]"></ng-content>
+          <span>{{ backLabelText() }}</span>
+        </a>
+      } @else {
+        <button
+          type="button"
+          class="page-header__back"
+          (click)="onBackClick()"
+          [attr.aria-label]="backAriaLabel() | translate"
+        >
+          <ng-content select="[page-header-back-icon]"></ng-content>
+          <span>{{ backLabelText() }}</span>
+        </button>
+      }
+    }
+
+    <h1 class="page-header__title">{{ titleText() }}</h1>
+  </div>
+
+  <div class="page-header__actions">
+    <ng-content select="[page-header-actions]"></ng-content>
+  </div>
+</header>

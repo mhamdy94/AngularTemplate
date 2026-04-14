@@ -1,0 +1,107 @@
+<div class="file-upload" [ngClass]="containerClass">
+  @if (!hideLabel) {
+  <div class="file-upload__label-row">
+    <span class="file-upload__label">{{ label }}</span>
+  </div>
+  }
+
+  <div class="file-upload__grid">
+    <div
+      class="file-upload__dropzone"
+      [ngClass]="dropzoneClasses"
+      (drop)="onDrop($event)"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (dragend)="onDragLeave($event)"
+      tabindex="0"
+      role="button"
+      (click)="onBrowseFiles(fileInput)"
+    >
+      <div class="file-upload__dropzone-inner">
+        <img
+          class="file-upload__illustration"
+          [src]="illustrationSrc"
+          [alt]="illustrationAlt"
+          loading="lazy"
+        />
+
+        @if (!hideDescription) {
+        <p class="file-upload__title">{{ description }}</p>
+        } @if (!hideHelperText) {
+        <p class="file-upload__subtitle">{{ helperText }}</p>
+        }
+
+        <button type="button" class="file-upload__browse-btn" [disabled]="disabled">
+          {{ browseLabel }}
+        </button>
+      </div>
+
+      <input
+        #fileInput
+        type="file"
+        class="file-upload__hidden-input"
+        [attr.accept]="acceptAttr"
+        [attr.multiple]="multipleAttr"
+        [disabled]="disabled"
+        (change)="onFileInputChange($event)"
+      />
+    </div>
+
+    <div class="file-upload__list-panel">
+      @if (hasItems) {
+      <div class="file-upload__list">
+        @for (item of items; track item.file) {
+        <div class="file-upload__row" [ngClass]="getStatusClass(item)">
+          <div class="file-upload__row-main">
+            <span
+              class="file-upload__status-icon"
+              [ngClass]="getStatusIconClass(item)"
+              [attr.aria-label]="getStatusLabel(item)"
+            >
+              {{ getStatusIconSymbol(item) }}
+            </span>
+
+            <div class="file-upload__file-meta">
+              <span class="file-upload__file-name">{{ item.file.name }}</span>
+              <span class="file-upload__status-text">{{ getStatusLabel(item) }}</span>
+              <span class="file-upload__file-size">{{ formatFileSize(item.file.size) }}</span>
+            </div>
+
+            <div class="file-upload__row-actions">
+              @if (canRetry(item)) {
+              <button
+                type="button"
+                class="file-upload__retry-btn"
+                (click)="retryFile(item)"
+                [disabled]="disabled"
+              >
+                {{ retryItemLabel }}
+              </button>
+              }
+
+              <button
+                type="button"
+                class="file-upload__remove-btn"
+                (click)="removeFile(item)"
+                [disabled]="disabled"
+                [attr.aria-label]="getRemoveLabel(item)"
+              >
+                x
+              </button>
+            </div>
+          </div>
+
+          @if (hasItemMessage(item)) {
+          <div class="file-upload__helper-text">
+            {{ item.message }}
+          </div>
+          }
+        </div>
+        }
+      </div>
+      } @if (!hasItems) {
+      <div class="file-upload__empty">{{ emptyLabel }}</div>
+      }
+    </div>
+  </div>
+</div>

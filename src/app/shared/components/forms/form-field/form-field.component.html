@@ -1,0 +1,33 @@
+<div class="mb-4">
+  @if (showLabel()) {
+    <label [for]="inputId()" class="block text-sm font-medium text-slate-700 mb-1">
+      {{ label() }}
+      @if (showRequired()) {
+        <span class="text-red-500">*</span>
+      }
+    </label>
+  }
+
+  <ng-content></ng-content>
+
+  @if (showValidationErrors) {
+    @let entries = errorEntries;
+    <div class="mt-1 text-xs text-red-600">
+      @for (entry of entries; track entry.key) {
+        <div>
+          @if (entry.translateKey) {
+            {{ entry.translateKey | translate : entry.translateParams }}
+          } @else {
+            {{ entry.message }}
+          }
+        </div>
+      }
+    </div>
+  }
+
+  @if (showHint) {
+    <div class="mt-1 text-xs text-slate-500">
+      {{ hint() }}
+    </div>
+  }
+</div>

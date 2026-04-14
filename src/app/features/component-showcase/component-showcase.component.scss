@@ -1,0 +1,212 @@
+/* ── Page shell ─────────────────────────────────────────────────── */
+.sc-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  font-family: inherit;
+}
+
+.sc-page__header { margin-bottom: 2rem; }
+
+.sc-page__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.35rem;
+  line-height: 1.2;
+}
+
+.sc-page__subtitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ── Tab bar ────────────────────────────────────────────────────── */
+.sc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 2rem;
+}
+
+.sc-tabs__btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  line-height: 1.5;
+
+  &:hover:not(.sc-tabs__btn--active) {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+  }
+}
+
+.sc-tabs__btn--active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+/* ── Panels ─────────────────────────────────────────────────────── */
+.sc-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Section card ───────────────────────────────────────────────── */
+.sc-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sc-section__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+/* ── Row helpers ────────────────────────────────────────────────── */
+.sc-row__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sc-row__items--baseline {
+  align-items: baseline;
+}
+
+/* ── Badge grid ─────────────────────────────────────────────────── */
+.sc-badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ── Form ───────────────────────────────────────────────────────── */
+.sc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+}
+
+.sc-form__success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #16a34a;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── Stack (alerts) ─────────────────────────────────────────────── */
+.sc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Empty-state wrapper ────────────────────────────────────────── */
+.sc-empty-wrap {
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ── Cards grid ─────────────────────────────────────────────────── */
+.sc-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Icon grid ──────────────────────────────────────────────────── */
+.sc-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sc-icon-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  cursor: default;
+  min-width: 72px;
+
+  &:hover { background: #f9fafb; }
+}
+
+.sc-icon-cell__label {
+  font-size: 0.65rem;
+  color: #9ca3af;
+  text-align: center;
+  max-width: 72px;
+  word-break: break-word;
+}
+
+/* ── Dropdown ───────────────────────────────────────────────────── */
+.sc-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.sc-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 160px;
+  list-style: none;
+  padding: 0.375rem 0;
+  margin: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.sc-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+
+  &:hover { background: #f3f4f6; }
+}
+
+.sc-dropdown__item--danger {
+  color: #dc2626;
+  &:hover { background: #fef2f2; }
+}
+
+.sc-dropdown__divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 0.25rem 0;
+}

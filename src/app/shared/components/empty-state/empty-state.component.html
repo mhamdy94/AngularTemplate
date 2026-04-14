@@ -1,0 +1,74 @@
+<section
+  class="empty-state"
+  role="status"
+  [attr.aria-live]="ariaLive"
+  [style.--empty-accent]="accentColor"
+  [style.--empty-accent-hover]="accentHoverResolved"
+  [style.--empty-badge-bg]="badgeBackground"
+  [style.--empty-badge-color]="badgeColor"
+>
+  @if (showFigure) {
+    <div class="empty-state__figure">
+      @if (hasCustomFigure) {
+        <ng-content select="[empty-state-figure]"></ng-content>
+      } @else {
+        <span class="empty-state__badge" aria-hidden="true">
+          @if (iconName) {
+            <icon
+              [icon-name]="iconName"
+              [width]="iconSize"
+              [height]="iconSize"
+              [type]="iconType"
+            ></icon>
+          }
+        </span>
+      }
+    </div>
+  }
+
+  <div class="empty-state__body">
+    <h2 class="empty-state__title">
+      {{ titleText() }}
+    </h2>
+
+    @if (showDescription) {
+      <p class="empty-state__description">
+        {{ descriptionText() }}
+      </p>
+    }
+
+    <ng-content></ng-content>
+  </div>
+
+  @if (hasActions) {
+    <div class="empty-state__actions">
+      <ng-content select="[empty-state-actions]"></ng-content>
+
+      @if (showActionButton) {
+        <app-button
+          class="empty-state__action-btn"
+          [variant]="actionVariant"
+          [color]="actionColor"
+          [size]="actionSize"
+          [fullWidth]="actionFullWidth"
+          [disabled]="actionDisabled"
+          [loading]="actionLoading"
+          [type]="actionType"
+          (click)="onActionClick()"
+        >
+          @if (showActionIcon) {
+            <span btn-icon-left>
+                 <icon
+                   [icon-name]="actionIcon!"
+                width="18"
+                height="18"
+                [type]="actionIconType"
+              ></icon>
+            </span>
+          }
+          {{ actionLabelText() }}
+        </app-button>
+      }
+    </div>
+  }
+</section>

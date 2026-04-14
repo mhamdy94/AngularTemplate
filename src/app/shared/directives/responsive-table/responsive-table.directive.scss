@@ -1,0 +1,138 @@
+table.responsive-table {
+  width: 100%;
+  border-collapse: separate;
+}
+
+table.responsive-table thead > tr.hidden-table-header-xs {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  table.responsive-table {
+    display: block;
+    overflow: hidden;
+  }
+
+  table.responsive-table thead > tr.dt-header-row,
+  table.responsive-table thead > tr.header-row {
+    font-size: 0.75rem;
+  }
+
+  table.responsive-table tbody tr.dt-data-row,
+  table.responsive-table tbody tr.data-row {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 768px) {
+  table.responsive-table {
+    margin-top: 0.5rem;
+    border: none;
+  }
+
+  table.responsive-table thead > tr.cdk-header-row,
+  table.responsive-table thead > tr.dt-header-row,
+  table.responsive-table thead > tr.header-row,
+  table.responsive-table thead > tr.hidden-table-header-xs {
+    display: none;
+  }
+
+  table.responsive-table tbody {
+    display: flex;
+    flex-direction: column;
+    border: none;
+  }
+
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row),
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row),
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    border-radius: 0;
+    border-bottom: 1px solid hsl(var(--b2, 0 0% 90%) / 1);
+  }
+
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .data-cell,
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .dt-data-cell,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .data-cell,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .dt-data-cell,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .data-cell,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .dt-data-cell {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    border-bottom: 1px solid hsl(var(--b2, 0 0% 90%) / 1);
+  }
+
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .data-cell::before,
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .dt-data-cell::before,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .data-cell::before,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .dt-data-cell::before,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .data-cell::before,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .dt-data-cell::before {
+    font-weight: 600;
+    text-align: left;
+    align-self: center;
+    content: attr(data-column-name);
+    margin-right: 0.5rem;
+  }
+
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .cdk-column-actions,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .cdk-column-actions,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .cdk-column-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem;
+    flex: 1 1 0%;
+    font-size: 0.75rem;
+    border-top: 1px solid hsl(var(--b2, 0 0% 90%) / 1);
+  }
+
+  table.responsive-table tbody tr.cdk-row:not(tr.expand-row) .cdk-column-actions button,
+  table.responsive-table tbody tr.dt-data-row:not(tr.expand-row) .cdk-column-actions button,
+  table.responsive-table tbody tr.data-row:not(tr.expand-row) .cdk-column-actions button {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  table.responsive-table tbody tr.expand-row {
+    border-radius: 0;
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  table.responsive-table tbody tr.group-row {
+    width: 100%;
+    border: none;
+    background: transparent;
+  }
+
+  table.responsive-table tbody tr.group-row td {
+    width: 100%;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+  }
+
+  table.responsive-table tbody tr.cdk-no-data-row td,
+  table.responsive-table tbody tr.dt-no-data-row td {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,75 @@
+@if (open()) {
+<div class="app-modal" role="presentation">
+  <div class="app-modal__backdrop" (click)="handleBackdropClick()" aria-hidden="true"></div>
+
+  <div class="app-modal__dialog-wrapper" (click)="handleBackdropClick()">
+    <section
+      class="app-modal__dialog"
+      [ngClass]="dialogSizeClass()"
+      role="dialog"
+      aria-modal="true"
+      tabindex="-1"
+      [attr.aria-label]="resolvedAriaLabel()"
+      [attr.aria-labelledby]="resolvedAriaLabelledbyAttr()"
+      [attr.aria-describedby]="dialogAriaDescribedby()"
+      (click)="$event.stopPropagation()"
+    >
+      @if (!hideCloseButton()) {
+      <button
+        class="app-modal__close"
+        type="button"
+        (click)="handleCloseButton()"
+        [attr.aria-label]="resolvedCloseAriaLabel()"
+      >
+        <icon icon-name="x-mark" width="18" height="18"></icon>
+      </button>
+      }
+
+      @if (heroIcon()) {
+      <div class="app-modal__hero" [ngClass]="heroToneClass()" aria-hidden="true">
+        <icon [icon-name]="heroIcon()!" width="28" height="28"></icon>
+      </div>
+      }
+
+      @if (hasTitle()) {
+      <h2 class="app-modal__title" [id]="titleId()">{{ title() }}</h2>
+      }
+
+      @if (hasDescription()) {
+      <p class="app-modal__description" [id]="descriptionId()">{{ description() }}</p>
+      }
+
+      <div class="app-modal__body">
+        <ng-content></ng-content>
+      </div>
+
+      @if (shouldRenderFooter()) {
+      <div class="app-modal__footer">
+        @if (secondaryLabel()) {
+        <app-button
+          [variant]="secondaryVariant()"
+          [color]="secondaryColor()"
+          [size]="secondarySize()"
+          [disabled]="secondaryDisabled()"
+          (click)="onSecondary()"
+        >
+          {{ secondaryLabel() }}
+        </app-button>
+        }
+        @if (primaryLabel()) {
+        <app-button
+          [variant]="primaryVariant()"
+          [color]="primaryColor()"
+          [size]="primarySize()"
+          [disabled]="primaryDisabled()"
+          (click)="onPrimary()"
+        >
+          {{ primaryLabel() }}
+        </app-button>
+        }
+      </div>
+      }
+    </section>
+  </div>
+</div>
+}

@@ -1,0 +1,18 @@
+<div class="main-shell">
+  <app-header [showLanguageSwitcher]="false" headerClass="main-header main-shell__header">
+    <div header-logo class="main-header__title">
+      <h1 class="main-header__heading">{{ headerTitle() }}</h1>
+    </div>
+  </app-header>
+  <div class="main-shell__content">
+    <main class="main-shell__body">
+      @if (hasBreadcrumbs()) {
+      <div class="main-shell__breadcrumb">
+        <breadcrumb [items]="breadcrumbItems()"></breadcrumb>
+      </div>
+      }
+
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+@if (hasSections()) {
+  @for (section of sectionItems(); track trackSection($index, section)) {
+    <form-group
+      [section]="section"
+      [form]="form()"
+      [mode]="mode()"
+      [showErrors]="showErrors()"
+    ></form-group>
+  }
+} @else if (hasFields()) {
+  <div class="app-form-builder__fields">
+    @for (field of fieldItems(); track trackField($index, field)) {
+      <form-control
+        [field]="field"
+        [form]="form()"
+        [mode]="mode()"
+        [showErrors]="showErrors()"
+      >
+      </form-control>
+    }
+  </div>
+}

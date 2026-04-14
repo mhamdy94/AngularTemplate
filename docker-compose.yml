@@ -1,0 +1,65 @@
+services:
+  # ─── Production ─────────────────────────────────────────────────────────────
+  # Builds the Angular app and serves it with Nginx on port 8080.
+  # Usage: docker compose up frontend
+  frontend:
+    container_name: yamamah-frontend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Must match the "name" field in package.json / angular.json project name
+        APP_NAME: 2P.Angular.BoilerPlate
+    ports:
+      - '8080:80'
+    restart: unless-stopped
+    networks:
+      - frontend-net
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ─── Development ────────────────────────────────────────────────────────────
+  # Runs `ng serve` with live-reload inside the container.
+  # node_modules live in a named volume to avoid host ↔ container conflicts.
+  # Usage: docker compose --profile dev up frontend-dev
+  frontend-dev:
+    container_name: yamamah-frontend-dev
+    profiles: ['dev']
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - '4200:4200'
+    environment:
+      # Improves file-watching reliability on Windows/macOS Docker Desktop
+      CHOKIDAR_USEPOLLING: 'true'
+      WATCHPACK_POLLING: 'true'
+      # Disable Husky git hooks inside the container (no .git available)
+      HUSKY: '0'
+    volumes:
+      - ./:/app
+      - frontend_node_modules:/app/node_modules
+    # Install deps only when node_modules is missing, then start the dev server
+    command: >-
+      sh -lc "test -d node_modules || npm ci --no-audit --no-fund;
+              npm run start -- --host 0.0.0.0 --port 4200 --poll 500"
+    networks:
+      - frontend-net
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4200/']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+networks:
+  frontend-net:
+    driver: bridge
+
+volumes:
+  # Isolated node_modules for the dev container — prevents host/container conflicts
+  frontend_node_modules:

@@ -1,0 +1,389 @@
+<div class="overflow-x-auto">
+  <table responsive [ngClass]="getTableClasses()" multiTemplateDataRows>
+    @if (hasHeader) {
+      <thead>
+        <tr [ngClass]="getHeaderRowClasses()">
+          @for (col of displayedColumns; track trackColumn($index, col)) {
+            <th [ngClass]="getHeaderCellClasses(col)">
+              @if (col.titleTemplate) {
+                <ng-template [ngTemplateOutlet]="col.titleTemplate"></ng-template>
+              } @else {
+                @switch (col.display) {
+                  @case ('checkbox') {
+                    <div class="form-control">
+                      <label class="label cursor-pointer flex-col p-0">
+                        <span class="label-text text-xs">
+                          {{ translateKey(col.title) | translate }}
+                        </span>
+                        @let selectAllChecked = colAllSelected[col.prop] | async;
+                        <input
+                          type="checkbox"
+                          [id]="selectAllCheckboxId(col)"
+                          (change)="selectAll(col.prop)"
+                          (click)="$event.stopPropagation()"
+                          [checked]="asBoolean(selectAllChecked)"
+                          [ngClass]="getCheckboxClass()"
+                        />
+                      </label>
+                    </div>
+                  }
+                  @case ('forced-checkbox') {
+                    <div class="form-control">
+                      <label class="label cursor-pointer flex-col p-0">
+                        <span class="label-text text-xs">
+                          {{ translateKey(col.title) | translate }}
+                        </span>
+                        @let forcedSelectAllChecked = colAllSelected[col.prop] | async;
+                        <input
+                          type="checkbox"
+                          [id]="forcedSelectAllCheckboxId(col)"
+                          (change)="selectAll(col.prop)"
+                          (click)="$event.stopPropagation()"
+                          [checked]="asBoolean(forcedSelectAllChecked)"
+                          [ngClass]="getCheckboxClass()"
+                        />
+                      </label>
+                    </div>
+                  }
+                  @default {
+                    @if (col.sort) {
+                      <button
+                        type="button"
+                        class="dt-sortable-header"
+                        [class.dt-sortable-header--active]="isSortActive(col)"
+                        (click)="onSortToggle(col, $event)"
+                      >
+                        <span class="text-xs">
+                          {{ translateKey(col.title) | translate }}
+                        </span>
+                        <span class="dt-sort-icon" aria-hidden="true">
+                          <span>{{ getSortIcon(col) }}</span>
+                        </span>
+                      </button>
+                    } @else {
+                      <span class="text-xs">
+                        {{ translateKey(col.title) | translate }}
+                      </span>
+                    }
+                  }
+                }
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+    }
+
+    <tbody>
+      @for (row of source; track trackByFunc($index, row); let rowIndex = $index) {
+        <tr [ngClass]="getBodyRowClass(row)" (click)="handleRowClick(row, $event)">
+          @if (isGroup(row)) {
+            <td [attr.colspan]="columns.length">
+              <span>{{ row['groupHeader'] }}</span>
+            </td>
+          } @else {
+            @for (col of displayedColumns; track trackColumn($index, col)) {
+              <td
+                [ngClass]="getBodyCellClasses(col, row)"
+                [appTooltip]="getTooltipText(col, row)"
+                tooltipPosition="bottom"
+                (click)="dateCellClick($event, col)"
+              >
+                @if (col.cellTemplate) {
+                  <ng-template
+                    [ngTemplateOutlet]="col.cellTemplate"
+                    [ngTemplateOutletContext]="{ $implicit: row, col: col }"
+                  ></ng-template>
+                } @else {
+                  @let columnDisplay = getColumnDisplay(col, row); @let cellValue = get(row, col);
+                  @switch (columnDisplay) {
+                    @case ('row-number') {
+                      {{ rowNumber(rowIndex) }}
+                    }
+                    @case ('status-pill') {
+                      <span [ngClass]="getStatusPillClass(col, cellValue)">
+                        <span class="dt-status-pill__dot"></span>
+                        @let statusLabelKey = getStatusPillLabelKey(col, cellValue, row);
+                        @if (statusLabelKey) {
+                          {{ statusLabelKey | translate }}
+                        } @else {
+                          {{ toTitleCase(cellValue) }}
+                        }
+                      </span>
+                    }
+                    @case ('checkbox') {
+                      <input
+                        type="checkbox"
+                        (change)="selectionChange($event, col.prop, row)"
+                        (click)="$event.stopPropagation()"
+                        [checked]="cellValue"
+                        [ngClass]="getCheckboxClass()"
+                      />
+                    }
+                    @case ('radio') {
+                      <input
+                        type="radio"
+                        [name]="radioName(col)"
+                        (change)="selectionChange($event, col.prop, row)"
+                        (click)="$event.stopPropagation()"
+                        [checked]="cellValue"
+                        [ngClass]="getRadioClass()"
+                      />
+                    }
+                    @case ('forced-checkbox') {
+                      <input
+                        type="checkbox"
+                        [disabled]="isForcedAction(col, row)"
+                        (change)="selectionChange($event, col.prop, row)"
+                        (click)="$event.stopPropagation()"
+                        [checked]="getForcedValue(col, row, cellValue)"
+                        [ngClass]="getCheckboxClass()"
+                      />
+                    }
+                    @case ('forced-radio') {
+                      <input
+                        type="radio"
+                        [disabled]="isForcedAction(col, row)"
+                        [name]="getForcedRadioName(col, row)"
+                        (change)="selectionChange($event, col.prop, row)"
+                        (click)="$event.stopPropagation()"
+                        [checked]="getForcedValue(col, row, cellValue)"
+                        [ngClass]="getRadioClass()"
+                      />
+                    }
+                    @case ('slide-toggle') {
+                      <label class="dt-slide-toggle">
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          (change)="selectionChange($event, col.prop, row)"
+                          (click)="$event.stopPropagation()"
+                          [checked]="cellValue"
+                        />
+                        <span class="dt-slide-toggle-indicator"></span>
+                      </label>
+                    }
+                    @case ('value') {
+                      {{ cellValue }}
+                    }
+                    @case ('nested-value') {
+                      {{ cellValue }}
+                    }
+                    @case ('const') {
+                      {{ col.value }}
+                    }
+                    @case ('percent') {
+                      {{ getPercentage(cellValue) | percent: getPercentFormat(col) }}
+                    }
+                    @case ('formatted-num') {
+                      {{ asNumberOrNull(cellValue) | number: getNumberFormat(col) }}
+                    }
+                    @case ('credit-card') {
+                      @let cardInfo = cardInfoFromRow(col, row);
+                      <div class="flex justify-center">
+                        <img
+                          class="object-contain self-start"
+                          width="40"
+                          height="40"
+                          [src]="getCardLogoSrc(cardInfo)"
+                          alt=""
+                        />
+                        <div class="flex flex-col justify-center align-middle mx-2">
+                          <div class="font-semibold">{{ cardPan(cardInfo) }}</div>
+                          <div class="text-xs">{{ cardTime(cardInfo) }}</div>
+                        </div>
+                      </div>
+                    }
+                    @case ('tag') {
+                      <div class="inline-flex flex-wrap justify-center">
+                        <span [ngClass]="getTagBadgeClass(col, cellValue, row)">
+                          {{ cellValue }}
+                        </span>
+                      </div>
+                    }
+                    @case ('tag-array') {
+                      <div class="inline-flex flex-wrap w-full justify-center">
+                        @let tags = asArray(cellValue);
+                        @for (tag of tags; track $index) {
+                          @let tagValue = getByProp(tag, col.arrayProp);
+                          <span [ngClass]="getTagArrayBadgeClass(col, tagValue, row)">
+                            {{ tagValue }}
+                          </span>
+                        }
+                      </div>
+                    }
+                    @case ('date') {
+                      <div class="flex flex-col text-xs">
+                        <span>{{ asDateValue(cellValue) | date: getDateFormat(col) }}</span>
+                        <span class="text-gray-400 italic">
+                          {{ asDateValue(cellValue) | date: getTimeFormat(col) }}
+                        </span>
+                      </div>
+                    }
+                    @case ('currency') {
+                      {{
+                        asCurrencyValue(cellValue)
+                          | currency: getCurrencyCode(col) : 'code' : '1.2-4'
+                      }}
+                    }
+                    @case ('stat') {
+                      <div class="dt-stat">
+                        <span class="dt-stat-value">{{ cellValue }}</span>
+                        <span class="dt-stat-label">{{ translateKey(col.title) }}</span>
+                      </div>
+                    }
+                    @case ('check') {
+                      <span
+                        class="dt-check-indicator"
+                        [class.dt-check-indicator--checked]="cellValue"
+                      >
+                        {{ checkMark(cellValue) }}
+                      </span>
+                    }
+                    @case ('html') {
+                      <span [innerHTML]="getSafeHtml(row, col)"></span>
+                    }
+                    @case ('uppercase') {
+                      {{ asText(cellValue) | uppercase }}
+                    }
+                    @case ('lowercase') {
+                      {{ asText(cellValue) | lowercase }}
+                    }
+                    @case ('pretty-json') {
+                      <pre class="dt-pretty-json">{{ cellValue | json }}</pre>
+                    }
+                    @case ('sum') {
+                      {{ sum(row, col.prop, col.sumProp) | number }}
+                    }
+                    @case ('count') {
+                      {{ count(row, col.prop) | number }}
+                    }
+                    @case ('integrity') {
+                      <span [ngClass]="getIntegrityClass(row)">{{ cellValue }}</span>
+                    }
+                    @case ('actions') {
+                      <ng-container
+                        *ngTemplateOutlet="renderActions; context: { row: row, mode: 'inline' }"
+                      ></ng-container>
+                    }
+                    @case ('menu-actions') {
+                      <ng-container
+                        *ngTemplateOutlet="renderActions; context: { row: row, mode: 'menu' }"
+                      ></ng-container>
+                    }
+                    @default {
+                      {{ cellValue }}
+                    }
+                  }
+                }
+              </td>
+            }
+          }
+        </tr>
+      }
+      @if (_hasExpand) {
+        @for (row of source; track trackByFunc($index, row)) {
+          @if (row['expand']) {
+            <tr class="expand-row" [@expandTrigger]="expandState(row)">
+              <td [attr.colspan]="columns.length" class="p-0 m-0">
+                <ng-template
+                  *ngTemplateOutlet="expandTemplate; context: { $implicit: row }"
+                ></ng-template>
+              </td>
+            </tr>
+          }
+        }
+      }
+      @if (!hasRows) {
+        <tr>
+          @if (isLoading) {
+            <td [attr.colspan]="columns.length" class="py-2 text-center">
+              <span [ngClass]="getLoadingSpinnerClass()"></span>
+            </td>
+          } @else {
+            <td [attr.colspan]="columns.length" [ngClass]="getNoDataRowClass()">
+              @if (hasEmptyState) {
+                <app-empty-state
+                  [title]="emptyTitle"
+                  [description]="emptyDescription"
+                  [iconName]="emptyIconName"
+                  [actionLabel]="emptyActionLabel"
+                  [actionIcon]="emptyActionIcon"
+                  [accentColor]="emptyAccentColor"
+                  [accentHoverColor]="emptyAccentHoverColor"
+                  [badgeBackground]="emptyBadgeBackground"
+                  [badgeColor]="emptyBadgeColor"
+                  [actionSize]="emptyActionSize"
+                  (action)="emptyAction.emit()"
+                ></app-empty-state>
+              } @else if (noDataTemplate) {
+                <ng-template [ngTemplateOutlet]="noDataTemplate"></ng-template>
+              } @else {
+                <p class="mx-auto">{{ translateKey(noDataText) }}</p>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<ng-template #renderActions let-row="row" let-mode="mode">
+  @if (hasActions) {
+    <div [ngClass]="getActionGroupClass(mode)" role="group">
+      @for (action of actions; track action) {
+        @if (!isActionHidden(action, row)) {
+          @if (action.template) {
+            <ng-template
+              [ngTemplateOutlet]="action.template"
+              [ngTemplateOutletContext]="{ $implicit: row, action: action }"
+            ></ng-template>
+          } @else {
+            <ng-container
+              *ngTemplateOutlet="
+                actionButtonTemplate;
+                context: { action: action, row: row, mode: mode }
+              "
+            ></ng-container>
+          }
+        }
+      }
+    </div>
+  }
+</ng-template>
+
+<ng-template #actionButtonTemplate let-action="action" let-row="row" let-mode="mode">
+  <button
+    type="button"
+    [disabled]="isActionDisabled(action, row)"
+    [ngClass]="getActionButtonClass(action, mode)"
+    [attr.title]="getActionTitle(action)"
+    [attr.aria-label]="getActionAriaLabel(action, row)"
+    (click)="onActionClick(action, row, $event)"
+  >
+    @if (action.iconSrc) {
+      <img [src]="action.iconSrc" [alt]="getActionImgAlt(action, row)" />
+    } @else {
+      @if (showActionLabel(action)) {
+        <span>{{ getActionLabelText(action) }}</span>
+      }
+      @if (showActionIcon(action, row)) {
+        <icon [icon-name]="getActionIconName(action, row)" width="18" height="18"></icon>
+      }
+    }
+  </button>
+</ng-template>
+
+@if (showPaginationControl) {
+  <div class="dt-pagination">
+    <pagination
+      class="dt-pagination__control"
+      [pageInfo]="pageInfo!"
+      [showPageSize]="true"
+      [pageSizeOptions]="pageSizeOptions"
+      [maxPageButtons]="7"
+      (pageChange)="onPageChanged($event)"
+    ></pagination>
+  </div>
+}

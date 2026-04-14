@@ -1,0 +1,13 @@
+* text=auto
+
+# Husky & scripts MUST be LF
+.husky/* text eol=lf
+*.sh      text eol=lf
+
+# JS / TS / configs
+*.ts     text eol=lf
+*.js     text eol=lf
+*.mjs    text eol=lf
+*.json   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf

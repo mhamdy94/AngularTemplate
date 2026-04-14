@@ -1,0 +1,143 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  background: var(--app-color-bg, #f5f6fb);
+}
+
+/* ── Page shell ──────────────────────────────────── */
+.login-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ── Left visual panel ───────────────────────────── */
+.login-page__visual {
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #033f74 0%, #023662 55%, #012a4b 100%);
+  position: relative;
+  overflow: hidden;
+
+  @media (min-width: 1024px) {
+    display: flex;
+  }
+}
+
+.login-page__visual-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem;
+  text-align: center;
+}
+
+.login-page__visual-img {
+  max-width: 380px;
+  width: 100%;
+  opacity: 0.92;
+}
+
+.login-page__visual-tagline {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* ── Right form panel ────────────────────────────── */
+.login-page__form-panel {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+
+  @media (min-width: 1024px) {
+    flex: 0 0 460px;
+    padding: 2rem 3rem;
+  }
+}
+
+.login-page__card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Brand block ─────────────────────────────────── */
+.login-page__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.login-page__brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--app-color-brand-primary, #033f74);
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.login-page__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.login-page__subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ── Error banner ────────────────────────────────── */
+.login-page__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ── Form fields ─────────────────────────────────── */
+.login-page__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Hint text ───────────────────────────────────── */
+.login-page__hint {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-align: center;
+  margin: 0;
+
+  code {
+    background: #f3f4f6;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #374151;
+  }
+}

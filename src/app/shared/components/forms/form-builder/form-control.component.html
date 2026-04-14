@@ -1,0 +1,195 @@
+<div [formGroup]="form()">
+  @switch (field().type) { @case ('input') {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    @if (isViewMode()) {
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), basePlaceholder()) }}
+    </div>
+    } @else {
+    <form-input
+      [formControlName]="fieldName()"
+      [inputId]="resolvedInputId()"
+      [controlType]="'input'"
+      [inputType]="inputType()"
+      [className]="fieldClassName()"
+      [placeholder]="basePlaceholder()"
+      [autocomplete]="inputAutocomplete()"
+      [readonly]="isReadOnly()"
+    ></form-input>
+    }
+  </form-field>
+  } @case ('textarea') {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    @if (isViewMode()) {
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), basePlaceholder()) }}
+    </div>
+    } @else {
+    <form-input
+      [formControlName]="fieldName()"
+      [inputId]="resolvedInputId()"
+      [controlType]="'textarea'"
+      [rows]="textareaRows()"
+      [className]="fieldClassName()"
+      [placeholder]="basePlaceholder()"
+      [autocomplete]="inputAutocomplete()"
+      [readonly]="isReadOnly()"
+    ></form-input>
+    }
+  </form-field>
+  } @case ('select') {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    @if (isViewMode()) {
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), basePlaceholder()) }}
+    </div>
+    } @else {
+    <select
+      [id]="resolvedInputId()"
+      [class]="fieldClassName()"
+      [formControlName]="fieldName()"
+    >
+      @for (opt of selectOptions(); track trackSelectOption($index, opt, field())) {
+      <option [ngValue]="opt[selectOptionValueKey()]">
+        {{ opt[selectOptionLabelKey()] }}
+      </option>
+      }
+    </select>
+    }
+  </form-field>
+  } @case ('form-select') {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    @if (isViewMode()) {
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), basePlaceholder()) }}
+    </div>
+    } @else {
+    <form-select
+      [inputId]="resolvedInputId()"
+      [options]="formSelectOptions()"
+      [optionGroups]="formSelectOptionGroups()"
+      [optionValueKey]="formSelectOptionValueKey()"
+      [optionLabelKey]="formSelectOptionLabelKey()"
+      [optionValueFn]="formSelectOptionValueFn()"
+      [optionLabelFn]="formSelectOptionLabelFn()"
+      [groupLabelKey]="formSelectGroupLabelKey()"
+      [groupItemsKey]="formSelectGroupItemsKey()"
+      [required]="baseRequired()"
+      [multiple]="formSelectMultiple()"
+      [clearable]="formSelectClearable()"
+      [clearLabel]="formSelectClearLabel()"
+      [compareWith]="formSelectCompareWith()"
+      [displayWith]="formSelectDisplayWith()"
+      [trackOption]="formSelectTrackOption()"
+      [styleConfig]="formSelectStyleConfig()"
+      [placeholder]="basePlaceholder()"
+      [forceShowErrors]="resolvedShowErrors()"
+      [showDirtyErrors]="true"
+      [hideLabel]="true"
+      [hideErrors]="true"
+      [hideHelperText]="true"
+      [formControlName]="fieldName()"
+    ></form-select>
+    }
+  </form-field>
+  } @case ('datepicker') { @if (isViewMode()) {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), basePlaceholder()) }}
+    </div>
+  </form-field>
+  } @else {
+  <datepicker
+    [formControlName]="fieldName()"
+    [label]="baseLabel()"
+    [placeholder]="basePlaceholder()"
+    [startPlaceholder]="resolvedStartPlaceholder()"
+    [endPlaceholder]="resolvedEndPlaceholder()"
+    [mode]="datepickerMode()"
+    [min]="datepickerMin()"
+    [max]="datepickerMax()"
+    [rangeEndFloor]="datepickerRangeEndFloor()"
+    [showClear]="datepickerShowClear()"
+    [layout]="datepickerLayout()"
+    [required]="baseRequired()"
+  ></datepicker>
+  } } @case ('file-upload') { @if (isViewMode()) {
+  <form-field
+    [label]="baseLabel()"
+    [inputId]="resolvedInputId()"
+    [required]="baseRequired()"
+    [control]="control()"
+    [showErrors]="resolvedShowErrors()"
+    [hint]="baseHint()"
+  >
+    <div class="app-form-view" [ngClass]="viewClassName()">
+      {{ resolveViewValue(field(), controlValue(), '-') }}
+    </div>
+  </form-field>
+  } @else {
+  <file-upload
+    [class]="fieldClassName()"
+    [label]="resolvedUploadLabel()"
+    [description]="resolvedUploadDescription()"
+    [helperText]="resolvedUploadHelperText()"
+    [accept]="uploadAccept()"
+    [multiple]="uploadMultiple()"
+    [maxFileSize]="uploadMaxFileSize()"
+    [maxFiles]="uploadMaxFiles()"
+    [uploadHandler]="uploadHandler()"
+    [autoUpload]="uploadAuto()"
+    [actionLabel]="uploadActionLabel()"
+    [uploadingLabel]="uploadUploadingLabel()"
+    [browseLabel]="uploadBrowseLabel()"
+    [emptyLabel]="uploadEmptyLabel()"
+    [retryItemLabel]="uploadRetryItemLabel()"
+    [retryLabel]="uploadRetryLabel()"
+    [doneLabel]="uploadDoneLabel()"
+    [statusUploadCompleteLabel]="uploadStatusUploadCompleteLabel()"
+    [statusFileReadyLabel]="uploadStatusFileReadyLabel()"
+    [statusMayNeedAttentionLabel]="uploadStatusMayNeedAttentionLabel()"
+    [statusUploadFailedLabel]="uploadStatusUploadFailedLabel()"
+    [statusFileRejectedLabel]="uploadStatusFileRejectedLabel()"
+    [statusUploadingLabel]="uploadStatusUploadingLabel()"
+    [statusReadyToUploadLabel]="uploadStatusReadyToUploadLabel()"
+    [statusPendingValidationLabel]="uploadStatusPendingValidationLabel()"
+    [fileTypeNotAllowedMessage]="uploadFileTypeNotAllowedMessage()"
+    [formControlName]="fieldName()"
+  ></file-upload>
+  } } }
+</div>

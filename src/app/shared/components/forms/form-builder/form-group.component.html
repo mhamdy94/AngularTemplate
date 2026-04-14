@@ -1,0 +1,36 @@
+<section [ngClass]="section().sectionClass">
+  @if (showHeader()) {
+    <div [ngClass]="section().headerClass">
+      <div>
+        @if (showTitle()) {
+          <h2 [ngClass]="section().titleClass">
+            {{ resolvedTitle() }}
+          </h2>
+        }
+        @if (showSubtitle()) {
+          <p [ngClass]="section().subtitleClass">
+            {{ resolvedSubtitle() }}
+          </p>
+        }
+      </div>
+    </div>
+  }
+
+  <div
+    [formGroup]="group"
+    [ngClass]="section().gridClass"
+    role="group"
+    [attr.aria-label]="resolvedAriaLabel()"
+  >
+    <ng-content select="[form-group-before]"></ng-content>
+
+    @for (field of sectionFields(); track trackField($index, field)) {
+      <div [ngClass]="section().fieldWrapperClass">
+        <form-control [field]="field" [form]="group" [mode]="mode()" [showErrors]="showErrors()">
+        </form-control>
+      </div>
+    }
+
+    <ng-content select="[form-group-after]"></ng-content>
+  </div>
+</section>

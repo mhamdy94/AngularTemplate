@@ -1,0 +1,83 @@
+<div class="app-datepicker" [class.app-datepicker--inline]="isInlineLayout">
+  @if (showLabel) {
+    <label class="app-datepicker__label">
+      <span>{{ label }}</span>
+      @if (showRequired) {
+        <span class="app-datepicker__required">*</span>
+      }
+    </label>
+  }
+  @if (isSingleMode) {
+    <div class="app-datepicker__control">
+      <input
+        type="date"
+        class="app-datepicker__input"
+        [disabled]="disabled"
+        [required]="required"
+        [attr.min]="minStr"
+        [attr.max]="maxStr"
+        [placeholder]="placeholder"
+        [value]="singleValueStr"
+        (change)="onSingleInputChange($event)"
+        (blur)="handleBlur()"
+      />
+
+      @if (showClearButton) {
+        <button
+          type="button"
+          class="app-datepicker__clear-btn"
+          (click)="onClearClick($event)"
+          aria-label="Clear date"
+        >
+          ✕
+        </button>
+      }
+    </div>
+  }
+  @if (isRangeMode) {
+    <div class="app-datepicker__range">
+      <div class="app-datepicker__control">
+        <input
+          type="date"
+          class="app-datepicker__input"
+          [disabled]="disabled"
+          [required]="required"
+          [attr.min]="minStr"
+          [attr.max]="maxStr"
+          [placeholder]="startPlaceholder"
+          [value]="startValueStr"
+          (change)="onRangeStartChange($event)"
+          (blur)="handleBlur()"
+        />
+      </div>
+
+      <span class="app-datepicker__range-separator">–</span>
+
+      <div class="app-datepicker__control">
+        <input
+          type="date"
+          class="app-datepicker__input"
+          [disabled]="disabled"
+          [required]="required"
+          [attr.min]="rangeEndMin"
+          [attr.max]="maxStr"
+          [placeholder]="endPlaceholder"
+          [value]="endValueStr"
+          (change)="onRangeEndChange($event)"
+          (blur)="handleBlur()"
+        />
+      </div>
+
+      @if (showClearButton) {
+        <button
+          type="button"
+          class="app-datepicker__clear-btn app-datepicker__clear-btn--range"
+          (click)="onClearClick($event)"
+          aria-label="Clear date range"
+        >
+          ✕
+        </button>
+      }
+    </div>
+  }
+</div>

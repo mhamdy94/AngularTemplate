@@ -1,0 +1,131 @@
+:host {
+  display: block;
+}
+
+.app-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--app-navbar-height, 3rem);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--app-navbar-border-color, #e2e8f0);
+  background-color: var(--app-navbar-bg, #ffffff);
+  color: var(--app-navbar-text-color, #475569);
+  font-size: 0.875rem;
+  gap: 1rem;
+}
+
+.app-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.app-navbar__list {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-navbar__item {
+  position: relative;
+}
+
+.app-navbar__link,
+.app-navbar__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  padding: 0.25rem 0;
+  color: inherit;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+  font: inherit;
+}
+
+.app-navbar__link:hover,
+.app-navbar__button:hover {
+  color: var(--app-navbar-link-hover-color, #1d4ed8);
+  border-color: var(--app-navbar-link-hover-color, #1d4ed8);
+}
+
+.app-navbar__link.is-active,
+.app-navbar__dropdown-item.is-active {
+  color: var(--app-navbar-link-active-color, #1d4ed8);
+  font-weight: 600;
+}
+
+.app-navbar__link.is-active {
+  border-color: var(--app-navbar-link-active-color, #1d4ed8);
+}
+
+.app-navbar__button.is-disabled,
+.app-navbar__link.is-disabled,
+.app-navbar__dropdown-item.is-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.app-navbar__icon {
+  font-size: 0.85rem;
+}
+
+.app-navbar__badge {
+  margin-left: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  background-color: var(--app-navbar-badge-bg, #e2e8f0);
+  color: var(--app-navbar-badge-color, #475569);
+}
+
+.app-navbar__caret {
+  font-size: 0.6rem;
+}
+
+.app-navbar__dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  width: 10rem;
+  background-color: var(--app-navbar-dropdown-bg, #ffffff);
+  border: 1px solid var(--app-navbar-dropdown-border-color, #e2e8f0);
+  border-radius: 0.5rem;
+  box-shadow: var(--app-navbar-dropdown-shadow, 0 10px 25px rgba(15, 23, 42, 0.15));
+  padding: 0.3rem 0;
+  z-index: 20;
+}
+
+.app-navbar__dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+  font-size: 0.75rem;
+}
+
+.app-navbar__dropdown-item:hover {
+  background-color: var(--app-navbar-dropdown-hover-bg, #f8fafc);
+}
+
+.app-navbar__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

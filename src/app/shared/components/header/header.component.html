@@ -1,0 +1,13 @@
+<header class="app-header" [ngClass]="headerClass()">
+  <div class="app-header__logo">
+    <ng-content select="[header-logo]"></ng-content>
+  </div>
+  <div class="app-header__right">
+    @if (showLanguageSwitcher()) {
+    <language-switcher></language-switcher>
+    }
+    <nav class="app-header__nav">
+      <ng-content select="[header-nav]"></ng-content>
+    </nav>
+  </div>
+</header>

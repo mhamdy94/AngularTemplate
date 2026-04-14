@@ -1,0 +1,125 @@
+<div [ngClass]="styleConfig().containerClass">
+  <!-- Label -->
+  @if (showLabel()) {
+    <label [ngClass]="styleConfig().labelClass">
+      {{ label() }}
+      @if (showRequired()) {
+        <span class="app-form-select__required text-red-500">*</span>
+      }
+    </label>
+  }
+
+  <!-- Wrapper -->
+  <div [ngClass]="styleConfig().selectWrapperClass">
+    <div class="flex items-start gap-2">
+      <div class="relative flex-1">
+        <button
+          type="button"
+          [id]="inputId()"
+          [disabled]="isDisabled()"
+          [attr.aria-expanded]="isOpen()"
+          [attr.aria-invalid]="ariaInvalid"
+          [attr.aria-haspopup]="ariaHaspopup"
+          [ngClass]="styleConfig().selectClass"
+          class="flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-left"
+          (click)="toggleDropdown()"
+        >
+          @if (hasSelectedDisplayText()) {
+            <span>{{ selectedDisplayText() }}</span>
+          } @else {
+            <span [ngClass]="styleConfig().placeholderClass" class="text-slate-400">
+              {{ placeholderText() }}
+            </span>
+          }
+        </button>
+
+        @if (showDropdown()) {
+          <div
+            [ngClass]="styleConfig().dropdownPanelClass"
+            class="absolute left-0 top-full z-10 mt-1 w-full rounded-md border border-slate-200 bg-white shadow-lg max-h-64 overflow-auto"
+            role="listbox"
+            [attr.aria-multiselectable]="multiple()"
+          >
+            <!-- Flat options -->
+            @if (!hasOptionGroups()) {
+              @for (opt of normalizedOptions; track trackByOption($index, opt)) {
+                <button
+                  type="button"
+                  [disabled]="opt.disabled"
+                  [ngClass]="getOptionClasses(opt)"
+                  class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm"
+                  role="option"
+                  [attr.aria-selected]="isSelected(opt.value)"
+                  (click)="handleOptionSelection(opt)"
+                >
+                  @if (!hasOptionTemplate) {
+                    {{ opt.label }}
+                  } @else {
+                    <ng-container
+                      *ngTemplateOutlet="optionTemplate; context: { $implicit: opt.raw }"
+                    ></ng-container>
+                  }
+                </button>
+              }
+            }
+
+            <!-- Grouped options -->
+            @if (hasOptionGroups()) {
+              @for (group of normalizedOptionGroups; track trackByGroup($index, group)) {
+                <p
+                  [ngClass]="styleConfig().optionGroupLabelClass"
+                  class="px-3 py-2 text-xs uppercase"
+                >
+                  {{ group.label }}
+                </p>
+                @for (opt of group.options; track trackByOption($index, opt)) {
+                  <button
+                    type="button"
+                    [disabled]="opt.disabled"
+                    [ngClass]="getOptionClasses(opt)"
+                    class="flex w-full items-center gap-2 px-3 py-2 text-left text-sm"
+                    role="option"
+                    [attr.aria-selected]="isSelected(opt.value)"
+                    (click)="handleOptionSelection(opt)"
+                  >
+                    @if (!hasOptionTemplate) {
+                      {{ opt.label }}
+                    } @else {
+                      <ng-container
+                        *ngTemplateOutlet="optionTemplate; context: { $implicit: opt.raw }"
+                      ></ng-container>
+                    }
+                  </button>
+                }
+              }
+            }
+          </div>
+        }
+      </div>
+
+      @if (showClearButton()) {
+        <button
+          type="button"
+          [ngClass]="styleConfig().clearButtonClass"
+          (click)="clearSelection($event)"
+          [attr.aria-label]="clearLabel()"
+        >
+          {{ clearLabel() }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Helper / error -->
+  @if (showHelperText) {
+    <p [ngClass]="styleConfig().helperTextClass">
+      {{ helperText() }}
+    </p>
+  }
+
+  @if (showErrorText) {
+    <p [ngClass]="styleConfig().errorClass">
+      {{ firstErrorMessage }}
+    </p>
+  }
+</div>

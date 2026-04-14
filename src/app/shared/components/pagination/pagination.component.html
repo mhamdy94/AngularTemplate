@@ -1,0 +1,94 @@
+<nav [class]="'app-pagination ' + containerClass()" aria-label="Pagination">
+  @if (showSummary()) {
+    <div class="app-pagination__summary">
+      Page {{ currentPage() }} of {{ totalPages() }} · {{ totalCount() }} items
+    </div>
+  }
+
+  <div class="app-pagination__nav" [class.app-pagination__nav--disabled]="disabled()">
+    @if (showFirstLast()) {
+      <button
+        type="button"
+        class="app-pagination__btn app-pagination__btn--icon"
+        [class.app-pagination__btn--size-sm]="isSizeSm()"
+        [class.app-pagination__btn--size-lg]="isSizeLg()"
+        (click)="first()"
+        [disabled]="!canGoPrev()"
+        aria-label="First page"
+      >
+        «
+      </button>
+    }
+
+    <button
+      type="button"
+      class="app-pagination__btn app-pagination__btn--icon"
+      [class.app-pagination__btn--size-sm]="isSizeSm()"
+      [class.app-pagination__btn--size-lg]="isSizeLg()"
+      (click)="prev()"
+      [disabled]="!canGoPrev()"
+      aria-label="Previous page"
+    >
+      ‹
+    </button>
+
+    @for (item of visibleItems(); track $index) {
+      @if (isNumber(item)) {
+        <button
+          type="button"
+          class="app-pagination__btn app-pagination__btn--page"
+          [class.app-pagination__btn--current]="item === currentPage()"
+          [class.app-pagination__btn--size-sm]="isSizeSm()"
+          [class.app-pagination__btn--size-lg]="isSizeLg()"
+          (click)="goToPage(item)"
+          [attr.aria-current]="ariaCurrent(item)"
+        >
+          {{ item }}
+        </button>
+      } @else {
+        <span class="app-pagination__ellipsis">…</span>
+      }
+    }
+
+    <button
+      type="button"
+      class="app-pagination__btn app-pagination__btn--icon"
+      [class.app-pagination__btn--size-sm]="isSizeSm()"
+      [class.app-pagination__btn--size-lg]="isSizeLg()"
+      (click)="next()"
+      [disabled]="!canGoNext()"
+      aria-label="Next page"
+    >
+      ›
+    </button>
+
+    @if (showFirstLast()) {
+      <button
+        type="button"
+        class="app-pagination__btn app-pagination__btn--icon"
+        [class.app-pagination__btn--size-sm]="isSizeSm()"
+        [class.app-pagination__btn--size-lg]="isSizeLg()"
+        (click)="last()"
+        [disabled]="!canGoNext()"
+        aria-label="Last page"
+      >
+        »
+      </button>
+    }
+  </div>
+
+  @if (showPageSize()) {
+    <div class="app-pagination__page-size">
+      <label class="app-pagination__page-size-label">
+        Page size
+        <select [value]="pageSize()" (change)="changePageSize($event)" [disabled]="disabled()">
+          @for (size of pageSizeOptions(); track size) {
+            <option [value]="size">
+              {{ size }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+  }
+</nav>

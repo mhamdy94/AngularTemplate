@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="layout.logoText" datatype="html">
+        <source>Logo Here</source>
+        <target>Logo Here</target>
+      </trans-unit>
+      <trans-unit id="layout.logout" datatype="html">
+        <source>Logout</source>
+        <target>Logout</target>
+      </trans-unit>
+      <trans-unit id="layout.sidebarTitle" datatype="html">
+        <source>Sidebar</source>
+        <target>Sidebar</target>
+      </trans-unit>
+      <trans-unit id="layout.sidebarHint" datatype="html">
+        <source>• Add your navigation groups here</source>
+        <target>• Add your navigation groups here</target>
+      </trans-unit>
+      <trans-unit id="layout.dashboardNav" datatype="html">
+        <source>Dashboard</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="login.heroTitle" datatype="html">
+        <source>Angular Boilerplate</source>
+        <target>Angular Boilerplate</target>
+      </trans-unit>
+      <trans-unit id="login.heroHeading" datatype="html">
+        <source>Build enterprise screens faster</source>
+        <target>Build enterprise screens faster</target>
+      </trans-unit>
+      <trans-unit id="login.heroBody" datatype="html">
+        <source>
+          This boiler plate showcases layered layouts, i18n-ready copy, and authentication scaffolding
+          so product teams can plug in domain features within minutes.
+        </source>
+        <target>
+          This boiler plate showcases layered layouts, i18n-ready copy, and authentication scaffolding
+          so product teams can plug in domain features within minutes.
+        </target>
+      </trans-unit>
+      <trans-unit id="login.securityLabel" datatype="html">
+        <source>Starter highlights</source>
+        <target>Starter highlights</target>
+      </trans-unit>
+      <trans-unit id="login.securityBody" datatype="html">
+        <source>
+          Breadcrumb-aware layouts, Tailwind theming, HTTP interceptors, and signals-based auth are
+          already wired up so you can focus on business flows.
+        </source>
+        <target>
+          Breadcrumb-aware layouts, Tailwind theming, HTTP interceptors, and signals-based auth are
+          already wired up so you can focus on business flows.
+        </target>
+      </trans-unit>
+      <trans-unit id="login.sectionLabel" datatype="html">
+        <source>Boiler plate portal</source>
+        <target>Boiler plate portal</target>
+      </trans-unit>
+      <trans-unit id="login.sectionHeading" datatype="html">
+        <source>Sign in to explore the starter</source>
+        <target>Sign in to explore the starter</target>
+      </trans-unit>
+      <trans-unit id="login.sectionBody" datatype="html">
+        <source>
+          Use the demo credentials to inspect layouts, translations, data helpers, and the structured routing model.
+        </source>
+        <target>
+          Use the demo credentials to inspect layouts, translations, data helpers, and the structured routing model.
+        </target>
+      </trans-unit>
+      <trans-unit id="login.supportLabel" datatype="html">
+        <source>Need help adapting the boiler plate?</source>
+        <target>Need help adapting the boiler plate?</target>
+      </trans-unit>
+      <trans-unit id="login.contactLink" datatype="html">
+        <source>Return to overview</source>
+        <target>Return to overview</target>
+      </trans-unit>
+      <trans-unit id="login.footerLabel" datatype="html">
+        <source>Crafted for the Angular Boiler Plate experience.</source>
+        <target>Crafted for the Angular Boiler Plate experience.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.metaTitle" datatype="html">
+        <source>Dashboard</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="dashboard.tagline" datatype="html">
+        <source>Project boilerplate</source>
+        <target>Project boilerplate</target>
+      </trans-unit>
+      <trans-unit id="dashboard.title" datatype="html">
+        <source>You are ready to build</source>
+        <target>You are ready to build</target>
+      </trans-unit>
+      <trans-unit id="dashboard.subtitle" datatype="html">
+        <source>
+          This starter keeps the infrastructure (routing, localization, guards, HTTP, shared UI) so you can
+          focus on delivering features. Replace this page with your first domain module when you are ready.
+        </source>
+        <target>
+          This starter keeps the infrastructure (routing, localization, guards, HTTP, shared UI) so you can
+          focus on delivering features. Replace this page with your first domain module when you are ready.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.quickStartTitle" datatype="html">
+        <source>Quick start checklist</source>
+        <target>Quick start checklist</target>
+      </trans-unit>
+      <trans-unit id="dashboard.quickStartSubtitle" datatype="html">
+        <source>Use these guardrails when introducing a new feature module.</source>
+        <target>Use these guardrails when introducing a new feature module.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.checklist.routing" datatype="html">
+        <source>
+          Routing: create a dedicated folder under src/app/features and expose routes via a standalone routes
+          file.
+        </source>
+        <target>
+          Routing: create a dedicated folder under src/app/features and expose routes via a standalone routes
+          file.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.checklist.modules" datatype="html">
+        <source>
+          UI: colocate page components, child components, and styles inside the feature folder to keep
+          ownership clear.
+        </source>
+        <target>
+          UI: colocate page components, child components, and styles inside the feature folder to keep
+          ownership clear.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.checklist.state" datatype="html">
+        <source>
+          State: start simple with signals/services, promote NgRx or other state libraries only when the domain requires it.
+        </source>
+        <target>
+          State: start simple with signals/services, promote NgRx or other state libraries only when the domain requires it.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.checklist.testing" datatype="html">
+        <source>
+          Testing: add unit tests for guards, services, and complex components before wiring them into shared routes.
+        </source>
+        <target>
+          Testing: add unit tests for guards, services, and complex components before wiring them into shared routes.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.foundationsTitle" datatype="html">
+        <source>Core building blocks</source>
+        <target>Core building blocks</target>
+      </trans-unit>
+      <trans-unit id="dashboard.foundationsSubtitle" datatype="html">
+        <source>These utilities remain configured so you can plug new experiences into the shell.</source>
+        <target>These utilities remain configured so you can plug new experiences into the shell.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.foundation.localization" datatype="html">
+        <source>Localization: add new messages in src/locale and mark UI strings with i18n or $localize.</source>
+        <target>Localization: add new messages in src/locale and mark UI strings with i18n or $localize.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.foundation.http" datatype="html">
+        <source>
+          HTTP &amp; interceptors: extend ApiConfigService and register interceptors/handlers under src/app/core before consuming them in features.
+        </source>
+        <target>
+          HTTP &amp; interceptors: extend ApiConfigService and register interceptors/handlers under src/app/core before consuming them in features.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.foundation.security" datatype="html">
+        <source>
+          Guards &amp; auth: reuse the provided auth.guard and AuthService, or replace them with your access-control strategy.
+        </source>
+        <target>
+          Guards &amp; auth: reuse the provided auth.guard and AuthService, or replace them with your access-control strategy.
+        </target>
+      </trans-unit>
+      <trans-unit id="dashboard.projectsHeading" datatype="html">
+        <source>Recent project health</source>
+        <target>Recent project health</target>
+      </trans-unit>
+      <trans-unit id="dashboard.projectsSubheading" datatype="html">
+        <source>Sample data that demonstrates how the reusable data table stays framework-agnostic.</source>
+        <target>Sample data that demonstrates how the reusable data table stays framework-agnostic.</target>
+      </trans-unit>
+      <trans-unit id="dashboard.sampleDataTag" datatype="html">
+        <source>Sample data</source>
+        <target>Sample data</target>
+      </trans-unit>
+      <trans-unit id="language.english" datatype="html">
+        <source>English</source>
+        <target>English</target>
+      </trans-unit>
+      <trans-unit id="language.arabic" datatype="html">
+        <source>Arabic</source>
+        <target>Arabic</target>
+      </trans-unit>
+      <trans-unit id="breadcrumb.dashboard" datatype="html">
+        <source>Dashboard</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="breadcrumb.ariaLabel" datatype="html">
+        <source>Breadcrumb</source>
+        <target>Breadcrumb</target>
+      </trans-unit>
+      <trans-unit id="layout.footer.appName" datatype="html">
+        <source>Admin Portal</source>
+        <target>Admin Portal</target>
+      </trans-unit>
+      <trans-unit id="layout.footer.privacy" datatype="html">
+        <source>Privacy</source>
+        <target>Privacy</target>
+      </trans-unit>
+      <trans-unit id="layout.footer.terms" datatype="html">
+        <source>Terms</source>
+        <target>Terms</target>
+      </trans-unit>
+      <trans-unit id="layout.footer.supportContact" datatype="html">
+        <source>Support: support@example.com</source>
+        <target>Support: support@example.com</target>
+      </trans-unit>
+      <trans-unit id="layout.sidebar.version" datatype="html">
+        <source>v1.0.0</source>
+        <target>v1.0.0</target>
+      </trans-unit>
+      <trans-unit id="layout.footer.buildVersion" datatype="html">
+        <source>v1.0.0</source>
+        <target>v1.0.0</target>
+      </trans-unit>
+      <trans-unit id="nav.main" datatype="html">
+        <source>Main</source>
+        <target>Main</target>
+      </trans-unit>
+      <trans-unit id="nav.dashboard" datatype="html">
+        <source>Dashboard</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="nav.reports" datatype="html">
+        <source>Reports</source>
+        <target>Reports</target>
+      </trans-unit>
+      <trans-unit id="nav.management" datatype="html">
+        <source>Management</source>
+        <target>Management</target>
+      </trans-unit>
+      <trans-unit id="nav.users" datatype="html">
+        <source>Users</source>
+        <target>Users</target>
+      </trans-unit>
+      <trans-unit id="nav.settings" datatype="html">
+        <source>Settings</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.general" datatype="html">
+        <source>General</source>
+        <target>General</target>
+      </trans-unit>
+      <trans-unit id="nav.settings.billing" datatype="html">
+        <source>Billing</source>
+        <target>Billing</target>
+      </trans-unit>
+      <trans-unit id="nav.help" datatype="html">
+        <source>Help</source>
+        <target>Help</target>
+      </trans-unit>
+      <trans-unit id="sidebar.toggle.collapse" datatype="html">
+        <source>Collapse sidebar</source>
+        <target>Collapse sidebar</target>
+      </trans-unit>
+      <trans-unit id="sidebar.toggle.expand" datatype="html">
+        <source>Expand sidebar</source>
+        <target>Expand sidebar</target>
+      </trans-unit>
+      <trans-unit id="sidebar.group.collapseVerb" datatype="html">
+        <source>Collapse</source>
+        <target>Collapse</target>
+      </trans-unit>
+      <trans-unit id="sidebar.group.expandVerb" datatype="html">
+        <source>Expand</source>
+        <target>Expand</target>
+      </trans-unit>
+      <trans-unit id="footer.appName" datatype="html">
+        <source>My App</source>
+        <target>My App</target>
+      </trans-unit>
+      <trans-unit id="footer.poweredBy" datatype="html">
+        <source>Powered by Angular</source>
+        <target>Powered by Angular</target>
+      </trans-unit>
+      <trans-unit id="footer.copy" datatype="html">
+        <source>&amp;copy; {{ year }} {{ appName }}</source>
+        <target>&amp;copy; {{ year }} {{ appName }}</target>
+      </trans-unit>
+      <trans-unit id="pagination.ariaLabel" datatype="html">
+        <source>Pagination</source>
+        <target>Pagination</target>
+      </trans-unit>
+      <trans-unit id="pagination.summary" datatype="html">
+        <source>Page {{ currentPage }} of {{ totalPages }} · {{ pageInfo.totalCount }} items</source>
+        <target>Page {{ currentPage }} of {{ totalPages }} · {{ pageInfo.totalCount }} items</target>
+      </trans-unit>
+      <trans-unit id="pagination.first" datatype="html">
+        <source>First page</source>
+        <target>First page</target>
+      </trans-unit>
+      <trans-unit id="pagination.previous" datatype="html">
+        <source>Previous page</source>
+        <target>Previous page</target>
+      </trans-unit>
+      <trans-unit id="pagination.next" datatype="html">
+        <source>Next page</source>
+        <target>Next page</target>
+      </trans-unit>
+      <trans-unit id="pagination.last" datatype="html">
+        <source>Last page</source>
+        <target>Last page</target>
+      </trans-unit>
+      <trans-unit id="pagination.pageSizeLabel" datatype="html">
+        <source>Page size</source>
+        <target>Page size</target>
+      </trans-unit>
+      <trans-unit id="shared.noData" datatype="html">
+        <source>No data available</source>
+        <target>No data available</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.project" datatype="html">
+        <source>Project</source>
+        <target>Project</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.owner" datatype="html">
+        <source>Owner</source>
+        <target>Owner</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.status" datatype="html">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.risk" datatype="html">
+        <source>Risk</source>
+        <target>Risk</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.priority" datatype="html">
+        <source>Priority</source>
+        <target>Priority</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.budget" datatype="html">
+        <source>Budget</source>
+        <target>Budget</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.progress" datatype="html">
+        <source>Progress</source>
+        <target>Progress</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.updated" datatype="html">
+        <source>Updated</source>
+        <target>Updated</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.milestones" datatype="html">
+        <source>Milestones</source>
+        <target>Milestones</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.openRisks" datatype="html">
+        <source>Open risks</source>
+        <target>Open risks</target>
+      </trans-unit>
+      <trans-unit id="dashboard.status.active" datatype="html">
+        <source>Active</source>
+        <target>Active</target>
+      </trans-unit>
+      <trans-unit id="dashboard.status.blocked" datatype="html">
+        <source>Blocked</source>
+        <target>Blocked</target>
+      </trans-unit>
+      <trans-unit id="dashboard.status.delayed" datatype="html">
+        <source>Delayed</source>
+        <target>Delayed</target>
+      </trans-unit>
+      <trans-unit id="dashboard.status.planning" datatype="html">
+        <source>Planning</source>
+        <target>Planning</target>
+      </trans-unit>
+      <trans-unit id="dashboard.risk.low" datatype="html">
+        <source>Low</source>
+        <target>Low</target>
+      </trans-unit>
+      <trans-unit id="dashboard.risk.medium" datatype="html">
+        <source>Medium</source>
+        <target>Medium</target>
+      </trans-unit>
+      <trans-unit id="dashboard.risk.high" datatype="html">
+        <source>High</source>
+        <target>High</target>
+      </trans-unit>
+      <trans-unit id="dashboard.priority.critical" datatype="html">
+        <source>Critical</source>
+        <target>Critical</target>
+      </trans-unit>
+      <trans-unit id="dashboard.priority.high" datatype="html">
+        <source>High</source>
+        <target>High</target>
+      </trans-unit>
+      <trans-unit id="dashboard.priority.normal" datatype="html">
+        <source>Normal</source>
+        <target>Normal</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.actions.view" datatype="html">
+        <source>View project</source>
+        <target>View project</target>
+      </trans-unit>
+      <trans-unit id="dashboard.table.actions.edit" datatype="html">
+        <source>Edit milestones</source>
+        <target>Edit milestones</target>
+      </trans-unit>
+      <trans-unit id="dashboard.action.openedPrefix" datatype="html">
+        <source>Opened</source>
+        <target>Opened</target>
+      </trans-unit>
+      <trans-unit id="dashboard.action.viewingPrefix" datatype="html">
+        <source>Viewing</source>
+        <target>Viewing</target>
+      </trans-unit>
+      <trans-unit id="dashboard.action.editingPrefix" datatype="html">
+        <source>Editing</source>
+        <target>Editing</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

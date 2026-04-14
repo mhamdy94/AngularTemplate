@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--app-header-height, 4rem);
+  padding: var(--app-header-padding, 0 1.5rem);
+  border-bottom: 1px solid var(--app-header-border-color, #e2e8f0);
+  background-color: var(--app-header-bg, #ffffff);
+  color: var(--app-header-text-color, #0f172a);
+  gap: var(--app-header-gap, 1rem);
+}
+
+.app-header__logo {
+  font-weight: 600;
+  color: inherit;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+}
+
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--app-header-gap, 1rem);
+}
+
+.app-header__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-header-gap, 1rem);
+  font-size: 0.875rem;
+}

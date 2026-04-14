@@ -1,0 +1,16 @@
+<div class="app-language-switcher">
+  <div class="app-language-switcher__list">
+    @for (locale of locales(); track locale.code) {
+    <a
+      role="button"
+      class="app-language-switcher__btn"
+      [class.app-language-switcher__btn--active]="isActive(locale.code)"
+      [href]="buildLocaleUrl(locale.code)"
+      (click)="onLocaleClick($event, locale.code)"
+      [attr.aria-pressed]="isActive(locale.code)"
+    >
+      {{ locale.label() }}
+    </a>
+    }
+  </div>
+</div>

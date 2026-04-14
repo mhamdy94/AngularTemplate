@@ -1,0 +1,89 @@
+<div class="login-page">
+
+  <!-- ── Visual panel ─────────────────────────────────────────── -->
+  <div class="login-page__visual" aria-hidden="true">
+    <div class="login-page__visual-inner">
+      <img
+        [src]="appConfig.branding?.assets?.loginVisualSrc ?? 'assets/imgs/Login.svg'"
+        alt=""
+        class="login-page__visual-img"
+      />
+      <p class="login-page__visual-tagline">Build something great.</p>
+    </div>
+  </div>
+
+  <!-- ── Form panel ───────────────────────────────────────────── -->
+  <div class="login-page__form-panel">
+    <div class="login-page__card">
+
+      <!-- Logo + heading -->
+      <div class="login-page__brand">
+        <span class="login-page__brand-icon">
+          <icon icon-name="lock-closed" width="28" height="28"></icon>
+        </span>
+        <h1 class="login-page__title">{{ appConfig.appName }}</h1>
+        <p class="login-page__subtitle">Sign in to your account</p>
+      </div>
+
+      <!-- Error banner -->
+      @if (errorMessage()) {
+        <div class="login-page__error" role="alert">
+          <icon icon-name="exclamation-triangle" width="16" height="16"></icon>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-page__fields">
+
+        <form-field
+          label="Email address"
+          inputId="login-email"
+          [required]="true"
+          [control]="usernameControl"
+        >
+          <form-input
+            inputId="login-email"
+            formControlName="username"
+            inputType="email"
+            placeholder="admin@example.com"
+            className="form-field__input"
+          ></form-input>
+        </form-field>
+
+        <form-field
+          label="Password"
+          inputId="login-password"
+          [required]="true"
+          [control]="passwordControl"
+        >
+          <form-input
+            inputId="login-password"
+            formControlName="password"
+            inputType="password"
+            placeholder="••••••••"
+            className="form-field__input"
+          ></form-input>
+        </form-field>
+
+        <app-button
+          type="submit"
+          variant="solid"
+          color="primary"
+          [fullWidth]="true"
+          [loading]="loading()"
+          size="md"
+        >
+          Sign in
+        </app-button>
+
+      </form>
+
+      <p class="login-page__hint">
+        Demo credentials: any email &amp; password&nbsp;<code>password</code>
+      </p>
+
+    </div>
+  </div>
+
+</div>

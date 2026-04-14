@@ -1,0 +1,69 @@
+<nav
+  class="app-breadcrumb-wrapper"
+  [attr.aria-label]="ariaLabelText()"
+>
+  <ol class="app-breadcrumb__list" [class]="navClass()">
+    @for (item of items(); track $index; let idx = $index; let last = $last) {
+    <li class="app-breadcrumb__item" [class.app-breadcrumb__item--current]="isCurrent(item, last)">
+      @if (shouldRenderLink(item, last)) { @if (item.routerLink) {
+      <a
+        class="app-breadcrumb__link"
+        [routerLink]="item.routerLink"
+        [queryParams]="itemQueryParams(item)"
+        [fragment]="itemFragment(item)"
+        routerLinkActive="app-breadcrumb__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+           [attr.aria-current]="ariaCurrent(item, last)"
+        [attr.aria-label]="itemAriaLabel(item)"
+      >
+        @if (item.icon) {
+        <span class="app-breadcrumb__icon">
+          {{ item.icon }}
+        </span>
+        }
+
+        <span class="app-breadcrumb__label">
+          {{ itemLabel(item) }}
+        </span>
+      </a>
+      } @else {
+      <a
+        class="app-breadcrumb__link"
+        [attr.href]="buildHref(item)"
+           [attr.aria-current]="ariaCurrent(item, last)"
+        [attr.aria-label]="itemAriaLabel(item)"
+      >
+        @if (item.icon) {
+        <span class="app-breadcrumb__icon">
+          {{ item.icon }}
+        </span>
+        }
+
+        <span class="app-breadcrumb__label">
+          {{ itemLabel(item) }}
+        </span>
+      </a>
+      } } @else {
+      <span
+        class="app-breadcrumb__text"
+          [attr.aria-current]="ariaCurrent(item, last)"
+      >
+        @if (item.icon) {
+        <span class="app-breadcrumb__icon">
+          {{ item.icon }}
+        </span>
+        }
+
+        <span class="app-breadcrumb__label">
+          {{ itemLabel(item) }}
+        </span>
+      </span>
+      } @if (!last) {
+      <span class="app-breadcrumb__separator">
+        {{ separator() }}
+      </span>
+      }
+    </li>
+    }
+  </ol>
+</nav>

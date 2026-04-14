@@ -1,0 +1,307 @@
+:host {
+  display: inline-block;
+}
+
+.app-btn-root {
+  text-decoration: none;
+}
+
+/* Base */
+.app-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-btn-gap, 0.4rem);
+
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-color: inherit;
+  --btn-bg-hover: var(--btn-bg);
+  --btn-border-hover: var(--btn-border);
+  --btn-color-hover: var(--btn-color);
+
+  border-radius: var(--app-btn-radius, 999px);
+  border-width: var(--app-btn-border-width, 1px);
+  border-style: solid;
+
+  font-weight: var(--app-btn-font-weight, 500);
+  font-size: var(--app-btn-font-size, 0.875rem);
+  line-height: var(--app-btn-line-height, 1.25rem);
+
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+
+  transition: var(
+    --app-btn-transition,
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 80ms ease
+  );
+
+  background-color: var(--btn-bg);
+  border-color: var(--btn-border);
+  color: var(--btn-color);
+}
+
+.app-btn:hover:not(.app-btn--disabled) {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  color: var(--btn-color-hover);
+}
+
+/* Sizes */
+.app-btn--size-xs {
+  padding: var(--app-btn-size-xs-padding, 0.2rem 0.6rem);
+  font-size: var(--app-btn-size-xs-font-size, 0.75rem);
+}
+
+.app-btn--size-sm {
+  padding: var(--app-btn-size-sm-padding, 0.3rem 0.75rem);
+  font-size: var(--app-btn-size-sm-font-size, 0.8rem);
+}
+
+.app-btn--size-md {
+  padding: var(--app-btn-size-md-padding, 0.45rem 1rem);
+  font-size: var(--app-btn-size-md-font-size, 0.875rem);
+}
+
+.app-btn--size-lg {
+  padding: var(--app-btn-size-lg-padding, 0.6rem 1.25rem);
+  font-size: var(--app-btn-size-lg-font-size, 0.95rem);
+}
+
+/* Full width */
+.app-btn--full-width {
+  width: 100%;
+}
+
+/* Variants + colors */
+
+/* SOLID */
+.app-btn--variant-solid.app-btn--color-primary {
+  --btn-bg: var(--app-color-brand-primary);
+  // --btn-border: var(--app-color-brand-primary);
+  --btn-color: var(--app-color-brand-primary-foreground);
+  // --btn-bg-hover: var(--app-color-brand-primary-emphasis);
+  // --btn-border-hover: var(--app-color-brand-primary-emphasis);
+}
+
+.app-btn--variant-solid.app-btn--color-secondary {
+  --btn-bg: var(--app-color-brand-secondary);
+  --btn-border: var(--app-color-brand-secondary);
+  --btn-color: var(--app-color-brand-secondary-foreground);
+  --btn-bg-hover: var(--app-color-brand-secondary-emphasis);
+  --btn-border-hover: var(--app-color-brand-secondary-emphasis);
+}
+
+.app-btn--variant-solid.app-btn--color-neutral {
+  --btn-bg: var(--app-color-brand-neutral);
+  --btn-border: var(--app-color-brand-neutral);
+  --btn-color: var(--app-color-brand-neutral-foreground);
+  --btn-bg-hover: var(--app-color-brand-neutral-emphasis);
+  --btn-border-hover: var(--app-color-brand-neutral-emphasis);
+}
+
+.app-btn--variant-solid.app-btn--color-danger {
+  --btn-bg: var(--app-color-danger);
+  --btn-border: var(--app-color-danger);
+  --btn-color: var(--app-color-danger-contrast);
+  --btn-bg-hover: var(--app-color-danger-emphasis);
+  --btn-border-hover: var(--app-color-danger-emphasis);
+}
+
+.app-btn--variant-solid.app-btn--color-success {
+  --btn-bg: #16a34a;
+  --btn-border: #16a34a;
+  --btn-color: #fff;
+  --btn-bg-hover: #15803d;
+  --btn-border-hover: #15803d;
+}
+
+.app-btn--variant-solid.app-btn--color-warning {
+  --btn-bg: #d97706;
+  --btn-border: #d97706;
+  --btn-color: #fff;
+  --btn-bg-hover: #b45309;
+  --btn-border-hover: #b45309;
+}
+
+.app-btn--variant-solid.app-btn--color-info {
+  --btn-bg: #0891b2;
+  --btn-border: #0891b2;
+  --btn-color: #fff;
+  --btn-bg-hover: #0e7490;
+  --btn-border-hover: #0e7490;
+}
+
+/* OUTLINE — success / warning / info */
+.app-btn--variant-outline.app-btn--color-success {
+  --btn-border: #16a34a;
+  --btn-color: #16a34a;
+  --btn-bg-hover: #dcfce7;
+}
+.app-btn--variant-outline.app-btn--color-warning {
+  --btn-border: #d97706;
+  --btn-color: #d97706;
+  --btn-bg-hover: #fef3c7;
+}
+.app-btn--variant-outline.app-btn--color-info {
+  --btn-border: #0891b2;
+  --btn-color: #0891b2;
+  --btn-bg-hover: #cffafe;
+}
+
+/* GHOST — success / warning / info */
+.app-btn--variant-ghost.app-btn--color-success {
+  --btn-color: #16a34a;
+  --btn-bg-hover: #dcfce7;
+}
+.app-btn--variant-ghost.app-btn--color-warning {
+  --btn-color: #d97706;
+  --btn-bg-hover: #fef3c7;
+}
+.app-btn--variant-ghost.app-btn--color-info {
+  --btn-color: #0891b2;
+  --btn-bg-hover: #cffafe;
+}
+
+/* LINK — success / warning / info */
+.app-btn--variant-link.app-btn--color-success {
+  --btn-color: #16a34a;
+  --btn-color-hover: #15803d;
+}
+.app-btn--variant-link.app-btn--color-warning {
+  --btn-color: #d97706;
+  --btn-color-hover: #b45309;
+}
+.app-btn--variant-link.app-btn--color-info {
+  --btn-color: #0891b2;
+  --btn-color-hover: #0e7490;
+}
+
+/* OUTLINE */
+.app-btn--variant-outline {
+  --btn-bg: transparent;
+}
+
+.app-btn--variant-outline.app-btn--color-primary {
+  --btn-border: var(--app-color-brand-primary-muted);
+  --btn-color: var(--app-color-brand-primary);
+  --btn-bg-hover: var(--app-color-brand-primary-muted);
+}
+
+.app-btn--variant-outline.app-btn--color-secondary {
+  --btn-border: var(--app-color-brand-secondary-muted);
+  --btn-color: var(--app-color-brand-secondary);
+  --btn-bg-hover: var(--app-color-brand-secondary-muted);
+}
+
+.app-btn--variant-outline.app-btn--color-neutral {
+  --btn-border: var(--app-color-brand-neutral-emphasis);
+  --btn-color: var(--app-color-brand-neutral-foreground);
+  --btn-bg-hover: var(--app-color-brand-neutral-muted);
+}
+
+.app-btn--variant-outline.app-btn--color-danger {
+  --btn-border: var(--app-color-danger-emphasis);
+  --btn-color: var(--app-color-danger);
+  --btn-bg-hover: var(--app-color-danger-muted);
+}
+
+/* GHOST */
+.app-btn--variant-ghost {
+  --btn-border: transparent;
+  --btn-bg: transparent;
+}
+
+.app-btn--variant-ghost.app-btn--color-primary {
+  --btn-color: var(--app-color-brand-primary);
+  --btn-bg-hover: var(--app-color-brand-primary-muted);
+}
+
+.app-btn--variant-ghost.app-btn--color-secondary {
+  --btn-color: var(--app-color-brand-secondary);
+  --btn-bg-hover: var(--app-color-brand-secondary-muted);
+}
+
+.app-btn--variant-ghost.app-btn--color-neutral {
+  --btn-color: var(--app-color-brand-neutral-foreground);
+  --btn-bg-hover: var(--app-color-brand-neutral-muted);
+}
+
+.app-btn--variant-ghost.app-btn--color-danger {
+  --btn-color: var(--app-color-danger);
+  --btn-bg-hover: var(--app-color-danger-muted);
+}
+
+/* LINK */
+.app-btn--variant-link {
+  --btn-border: transparent;
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+.app-btn--variant-link.app-btn--color-primary {
+  --btn-color: var(--app-color-brand-primary);
+}
+.app-btn--variant-link.app-btn--color-secondary {
+  --btn-color: var(--app-color-brand-secondary);
+}
+.app-btn--variant-link.app-btn--color-neutral {
+  --btn-color: var(--app-color-brand-neutral-foreground);
+}
+.app-btn--variant-link.app-btn--color-danger {
+  --btn-color: var(--app-color-danger);
+}
+
+.app-btn--variant-link:hover:not(.app-btn--disabled) {
+  text-decoration: underline;
+}
+
+/* Icons & spinner */
+.app-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-btn__icon--left:empty,
+.app-btn__icon--right:empty {
+  display: none;
+}
+
+.app-btn__spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--app-btn-spinner-color-light, rgba(255, 255, 255, 0.6));
+  border-right-color: transparent;
+  animation: app-btn-spin 0.75s linear infinite;
+}
+
+.app-btn--variant-outline .app-btn__spinner,
+.app-btn--variant-ghost .app-btn__spinner,
+.app-btn--variant-link .app-btn__spinner {
+  border-color: var(--app-btn-spinner-color-dark, rgba(55, 65, 81, 0.7));
+  border-right-color: transparent;
+}
+
+/* Disabled / loading */
+.app-btn--disabled {
+  opacity: var(--app-btn-disabled-opacity, 0.6);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@keyframes app-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

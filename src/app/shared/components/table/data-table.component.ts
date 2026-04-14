@@ -1,0 +1,922 @@
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  TemplateRef,
+  SecurityContext,
+  Signal,
+  inject,
+  isSignal,
+} from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+import { DomSanitizer } from '@angular/platform-browser';
+import {
+  NgClass,
+  NgTemplateOutlet,
+  AsyncPipe,
+  UpperCasePipe,
+  LowerCasePipe,
+  DecimalPipe,
+  PercentPipe,
+  CurrencyPipe,
+  DatePipe,
+  JsonPipe,
+  DATE_PIPE_DEFAULT_OPTIONS,
+} from '@angular/common';
+
+import { ResponsiveTableDirective } from '../../directives/responsive-table/responsive-table.directive';
+import { LoadingService } from '../../../core/services/loading.service';
+import { DataTableOptions } from '../../models/dataTableOption.model';
+import { TooltipDirective } from '../../directives/tooltip.directive';
+import { getNestedValue } from '../../utils/object-helper';
+import { ActionItem } from './data-table/action-button';
+import { ColumnDef } from './data-table/column-def';
+import { ColumnDisplay } from './data-table/column-display';
+import { IntegrityOptions } from './data-table/integrity-options';
+import { TableRowSelectionChangedEvent } from './data-table/table-row-selection-changed-event';
+import {
+  DEFAULT_SORT_DIRECTION,
+  SortDirection,
+  SortState,
+  isSortDirectionActive,
+  nextSortDirection,
+  normalizeSortDirection,
+} from './data-table/sort-direction';
+
+import { PageInfo } from '../../models/pagination.model';
+import { PaginationComponent } from '../pagination/pagination.component';
+import { TranslateService, TranslateModule } from '@ngx-translate/core';
+
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { IconComponent } from '../icon/icon.component';
+import { AnyValue, Indexable } from '../../models/value-types.model';
+
+@Component({
+  selector: 'data-table',
+  templateUrl: './data-table.component.html',
+  styleUrls: ['./data-table.component.scss'],
+  standalone: true,
+  providers: [{ provide: DATE_PIPE_DEFAULT_OPTIONS, useValue: { dateFormat: 'dd/MM/yyyy' } }],
+  imports: [
+    ResponsiveTableDirective,
+    NgClass,
+    NgTemplateOutlet,
+    TooltipDirective,
+    AsyncPipe,
+    UpperCasePipe,
+    LowerCasePipe,
+    DecimalPipe,
+    PercentPipe,
+    CurrencyPipe,
+    DatePipe,
+    JsonPipe,
+    PaginationComponent,
+    TranslateModule,
+    EmptyStateComponent,
+    IconComponent,
+  ],
+})
+export class DataTableComponent {
+  private readonly t: TranslateService = inject(TranslateService);
+  private readonly sanitizer: DomSanitizer = inject(DomSanitizer);
+  private readonly loadingService: LoadingService | null = inject(LoadingService, {
+    optional: true,
+  });
+
+  private static readonly DEFAULT_OPTIONS: DataTableOptions = {
+    headerCellClass: '',
+    bodyCellClass: '',
+    highlightOnHover: true,
+    pinCols: false,
+    pinRows: true,
+    tableClass: '',
+    tableSize: '',
+    zebra: false,
+    addTableClasses: '',
+    headerRowClass: '',
+    bodyRowClass: '',
+    groupCellClass: '',
+    borderClass: '',
+    checkboxClass: '',
+    radioClass: '',
+    tagBadgeClass: '',
+    tagArrayBadgeClass: '',
+    actionButtonClass: '',
+    actionIconButtonClass: '',
+    loadingSpinnerClass: '',
+    noDataRowClass: '',
+    translateDefaultHeaders: false,
+    useLoader: true,
+    disableRowClick: false,
+  };
+
+  // ---------------- Inputs ----------------
+
+  @Input('expand-template') expandTemplate: TemplateRef<object> | null = null;
+
+  @Input() noDataText = '';
+  @Input() noDataTemplate?: TemplateRef<object>;
+
+  @Input() emptyTitle = '';
+  @Input() emptyDescription = '';
+  @Input() emptyIconName = 'document';
+  @Input() emptyActionLabel = '';
+  @Input() emptyActionIcon = '';
+  @Input() emptyAccentColor = '';
+  @Input() emptyAccentHoverColor = '';
+  @Input() emptyBadgeBackground = '';
+  @Input() emptyBadgeColor = '';
+  @Input() emptyActionSize: 'sm' | 'md' | 'lg' = 'md';
+  @Output() emptyAction = new EventEmitter<void>();
+
+  @Input() variant: 'plain' | 'card' = 'card';
+  @Input() stickyHeader = true;
+
+  @Input() autoGenerateColumns = true;
+
+  private _rawSource: Indexable[] = [];
+  private _viewSource: Indexable[] = [];
+  private _definitions: ColumnDef[] = [];
+  private sortState: SortState | null = null;
+
+  _showIntegrity = false;
+  _hideHeader = false;
+  _hasExpand = false;
+
+  public colAllSelected: Record<string, BehaviorSubject<boolean>> = {};
+
+  @Output() rowClicked = new EventEmitter<Indexable>();
+  @Output() selectionChanged = new EventEmitter<TableRowSelectionChangedEvent>();
+  @Output() allSelected = new EventEmitter<string>();
+  @Output() sortChange = new EventEmitter<SortState | null>();
+  @Output() pageChange = new EventEmitter<{ pageNumber: number; pageSize: number }>();
+
+  @Input({ required: true }) set source(value: object[] | null | undefined) {
+    this._rawSource = Array.isArray(value) ? value.map((row) => row as Indexable) : [];
+    const generated: boolean = this.ensureAutoGeneratedColumns();
+    this.setupSelectionSubjects();
+    if (generated) this.initializeSortStateFromDefinitions();
+    this.applyForcedCheckboxes();
+    this.applySorting();
+  }
+  get source(): Indexable[] {
+    return this._viewSource;
+  }
+
+  @Input({ alias: 'columns' }) set colDefinitions(value: ColumnDef[] | null | undefined) {
+    this._definitions = Array.isArray(value) ? [...value] : [];
+    this.setupSelectionSubjects();
+    this.initializeSortStateFromDefinitions();
+    this.applySorting();
+  }
+
+  @Input() trackBy = 'id';
+  @Input() loader = 'default';
+  @Input() loading = false;
+
+  @Input() actions?: Array<ActionItem<Indexable>>;
+  @Input() selectedItems: Indexable[] = [];
+  @Input() integrity?: IntegrityOptions;
+  @Input() translationFn?: (key: string) => string;
+
+  @Input() set showIntegrity(value: AnyValue) {
+    this._showIntegrity = this.coerceBoolean(value);
+  }
+
+  @Input({ alias: 'hide-header' }) set hideHeader(value: AnyValue) {
+    this._hideHeader = this.coerceBoolean(value);
+  }
+
+  @Input({ alias: 'expand' }) set hasExpand(value: AnyValue) {
+    this._hasExpand = this.coerceBoolean(value);
+  }
+
+  @Input() pageInfo?: PageInfo | null;
+  @Input() showPagination = false;
+  @Input() pageSizeOptions: number[] = [10, 25, 50];
+
+  private _options: DataTableOptions = { ...DataTableComponent.DEFAULT_OPTIONS };
+
+  @Input()
+  set options(value: Partial<DataTableOptions>) {
+    this._options = value
+      ? { ...DataTableComponent.DEFAULT_OPTIONS, ...value }
+      : { ...DataTableComponent.DEFAULT_OPTIONS };
+  }
+  get options(): DataTableOptions {
+    return this._options;
+  }
+
+  // ---------------- Derived ----------------
+
+  get columns(): string[] {
+    return this._definitions.filter((x) => !x.hide && !x.expand).map((x) => x.prop);
+  }
+
+  get displayedColumns(): ColumnDef[] {
+    return this._definitions.filter((x) => !x.hide && !x.expand && x.prop);
+  }
+
+  get hasHeader(): boolean {
+    return !this._hideHeader;
+  }
+
+  get isLoading(): boolean {
+    if (this.loadingService) return this.loadingService.isLoading(this.loader);
+    return this.loading;
+  }
+
+  get hasEmptyState(): boolean {
+    return !!this.emptyTitle?.trim();
+  }
+
+  get paginationSummaryText(): string {
+    const info: PageInfo | null | undefined = this.pageInfo;
+    if (!info || (info.totalCount ?? 0) <= 0) return '';
+    const start: number = (info.pageNumber - 1) * info.pageSize + 1;
+    const end: number = Math.min(info.totalCount ?? 0, info.pageNumber * info.pageSize);
+    return `${start}–${end} of ${info.totalCount}`;
+  }
+
+  translateKey(key: string | Signal<string> | null | undefined): string {
+    if (!key) return '';
+
+    const raw: string = isSignal(key) ? key() : key;
+    if (!raw) return '';
+
+    if (this.translationFn) {
+      const out: string = this.translationFn(raw);
+      return out ?? raw;
+    }
+
+    if (!this.options.translateDefaultHeaders) return raw;
+    return this.t.instant(raw);
+  }
+
+  private coerceBoolean(value: AnyValue): boolean {
+    return value != null && String(value) !== 'false';
+  }
+
+  // ===========================
+  //           SORTING
+  // ===========================
+
+  onSortToggle(column: ColumnDef, event?: Event): void {
+    event?.stopPropagation();
+    if (!column.sort) return;
+
+    const currentDirection: SortDirection = column.sortDirection ?? DEFAULT_SORT_DIRECTION;
+    const nextDirection: SortDirection = nextSortDirection(currentDirection);
+
+    this.resetOtherColumnSortDirections(column.prop);
+    column.sortDirection = nextDirection;
+
+    const sortField: number | null = Number.isFinite(Number(column.prop))
+      ? Number(column.prop)
+      : null;
+
+    this.sortState = isSortDirectionActive(nextDirection)
+      ? { prop: column.prop, sortField: column.sortField ?? null, direction: nextDirection }
+      : null;
+
+    this.applySorting();
+    this.sortChange.emit(this.sortState);
+  }
+
+  private initializeSortStateFromDefinitions(): void {
+    let preset: ColumnDef | undefined;
+
+    let col: ColumnDef;
+    for (col of this._definitions) {
+      if (!col.sort) {
+        delete col.sortDirection;
+        continue;
+      }
+
+      const normalized: SortDirection = normalizeSortDirection(col.sortDirection);
+      col.sortDirection = normalized;
+
+      if (!preset && isSortDirectionActive(normalized)) preset = col;
+    }
+
+    if (preset) {
+      this.resetOtherColumnSortDirections(preset.prop);
+      this.sortState = {
+        prop: preset.prop,
+        sortField: preset.sortField ?? null,
+        direction: preset.sortDirection!,
+      };
+      return;
+    }
+
+    this.sortState = null;
+    this._definitions.forEach((col) => col.sort && (col.sortDirection = DEFAULT_SORT_DIRECTION));
+  }
+
+  private resetOtherColumnSortDirections(activeProp: string): void {
+    let col: ColumnDef;
+    for (col of this._definitions) {
+      if (col.prop === activeProp) continue;
+      if (col.sort) col.sortDirection = DEFAULT_SORT_DIRECTION;
+    }
+  }
+
+  private applySorting(): void {
+    if (!Array.isArray(this._rawSource)) {
+      this._viewSource = [];
+      return;
+    }
+
+    if (!this.sortState || !isSortDirectionActive(this.sortState.direction)) {
+      this._viewSource = [...this._rawSource];
+      return;
+    }
+
+    const active: ColumnDef | undefined = this._definitions.find(
+      (c) => c.prop === this.sortState!.prop,
+    );
+    if (!active) {
+      this._viewSource = [...this._rawSource];
+      return;
+    }
+
+    const factor: 1 | -1 = this.sortState.direction === 1 ? -1 : 1;
+    this._viewSource = [...this._rawSource].sort(
+      (a, b) => this.compareForColumn(a, b, active) * factor,
+    );
+  }
+
+  private compareForColumn(a: Indexable, b: Indexable, col: ColumnDef): number {
+    const av: AnyValue = this.getSortableValue(a, col);
+    const bv: AnyValue = this.getSortableValue(b, col);
+    return this.compareValues(av, bv);
+  }
+
+  private getSortableValue(row: Indexable, col: ColumnDef): AnyValue {
+    if (!col.prop) return undefined;
+    return this.get(row, col);
+  }
+
+  private compareValues(a: AnyValue, b: AnyValue): number {
+    if (a == null && b == null) return 0;
+    if (a == null) return -1;
+    if (b == null) return 1;
+
+    const ad: number | null = this.tryParseDate(a);
+    const bd: number | null = this.tryParseDate(b);
+    if (ad !== null && bd !== null) return ad - bd;
+
+    const an: number = Number(a);
+    const bn: number = Number(b);
+    if (Number.isFinite(an) && Number.isFinite(bn)) return an - bn;
+
+    return String(a).toLowerCase().localeCompare(String(b).toLowerCase());
+  }
+
+  private tryParseDate(value: AnyValue): number | null {
+    if (value instanceof Date) {
+      const t: number = value.getTime();
+      return Number.isNaN(t) ? null : t;
+    }
+    if (typeof value === 'string') {
+      const p: number = Date.parse(value);
+      return Number.isNaN(p) ? null : p;
+    }
+    return null;
+  }
+
+  // ===========================
+  //        SELECTION HELPERS
+  // ===========================
+
+  /** Setup BehaviorSubjects for checkbox columns */
+  private setupSelectionSubjects(): void {
+    let col: ColumnDef;
+    for (col of this._definitions.filter(
+      (x) => x.display === ColumnDisplay.Checkbox || x.display === ColumnDisplay.ForcedCheckbox,
+    )) {
+      if (!this.colAllSelected[col.prop]) {
+        this.colAllSelected[col.prop] = new BehaviorSubject<boolean>(false);
+      }
+    }
+  }
+
+  /** Set forced checkbox values in source array */
+  private applyForcedCheckboxes(): void {
+    let col: ColumnDef;
+    for (col of this._definitions.filter((x) => x.display === ColumnDisplay.ForcedCheckbox)) {
+      if (!col.handler) continue;
+      let item: Indexable;
+      for (item of this._rawSource.filter((entry: Indexable) => col.handler!(entry))) {
+        (item as Indexable)[col.prop] = true;
+      }
+    }
+  }
+
+  // ===========================
+  //      AUTO-COLUMNS
+  // ===========================
+
+  private ensureAutoGeneratedColumns(): boolean {
+    if (!this.autoGenerateColumns || this._definitions.length || !Array.isArray(this._rawSource)) {
+      return false;
+    }
+
+    const templateRow: Record<string, AnyValue> | undefined = this._rawSource.find(
+      (item) => item && typeof item === 'object' && !Array.isArray(item),
+    ) as Record<string, AnyValue> | undefined;
+
+    if (!templateRow) return false;
+
+    this._definitions = this.buildColumnsFromRecord(templateRow);
+    return true;
+  }
+
+  private buildColumnsFromRecord(record: Record<string, AnyValue>): ColumnDef[] {
+    return Object.keys(record ?? {}).map((key) => ({
+      prop: key,
+      title: this.formatAutoColumnTitle(key),
+      display: ColumnDisplay.Value,
+      sort: true,
+    }));
+  }
+
+  private formatAutoColumnTitle(key: string): string {
+    const normalized: string = key
+      .replace(/[_-]+/g, ' ')
+      .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    return normalized ? normalized.charAt(0).toUpperCase() + normalized.slice(1) : key;
+  }
+
+  // ===========================
+  //   CLASS & STYLING HELPERS
+  // ===========================
+
+  trackByFunc = (index: number, item: Indexable): string => {
+    const key: string = this.trackBy;
+    const raw: AnyValue = key && item ? item[key] : undefined;
+    return raw != null ? String(raw) : String(index);
+  };
+
+  getTableClasses(): string[] {
+    const classes: string[] = ['dt-table', 'responsive-table'];
+    if (this.options.tableClass) classes.push(this.options.tableClass);
+    if (this.options.tableSize) classes.push('table-' + this.options.tableSize);
+    if (this.options.zebra) classes.push('table-zebra');
+    if (this.options.pinRows) classes.push('table-pin-rows');
+    if (this.options.pinCols) classes.push('table-pin-cols');
+    if (this.options.addTableClasses) classes.push(this.options.addTableClasses);
+    return classes;
+  }
+
+  getBodyRowClasses(): string[] {
+    const classes: string[] = ['data-row', 'dt-data-row'];
+    if (this.options.highlightOnHover !== false) classes.push('hover');
+    if (this.options.bodyRowClass) classes.push(this.options.bodyRowClass);
+    if (this.rowClicked.observed && !this.options.disableRowClick) classes.push('cursor-pointer');
+    return classes;
+  }
+
+  getHeaderRowClasses(): string[] {
+    const classes: string[] = ['header-row', 'dt-header-row'];
+    if (this.options.headerRowClass) classes.push(this.options.headerRowClass);
+    return classes;
+  }
+
+  getHeaderCellClasses(col: ColumnDef): string[] {
+    const classes: string[] = ['header-cell', 'dt-header-cell'];
+    if (this.options.borderClass) classes.push(this.options.borderClass);
+    if (this.options.headerCellClass) classes.push(this.options.headerCellClass);
+    if (col.thClass) classes.push(col.thClass);
+    return classes;
+  }
+
+  getBodyCellClasses(col: ColumnDef, item: Indexable): string[] {
+    const classes: string[] = ['data-cell', 'dt-data-cell'];
+    if (this.options.borderClass) classes.push(this.options.borderClass);
+
+    const integrityClass: string = this.getIntegrityClass(item);
+    if (integrityClass) classes.push(integrityClass);
+
+    if (this.options.bodyCellClass) classes.push(this.options.bodyCellClass);
+    if (col.tdClass) classes.push(col.tdClass);
+    return classes;
+  }
+
+  isSortActive(col: ColumnDef): boolean {
+    return col.sortDirection === 0 || col.sortDirection === 1;
+  }
+
+  getSortIcon(col: ColumnDef): string {
+    if (col.sortDirection === 0) return '▲';
+    if (col.sortDirection === 1) return '▼';
+    return '↕';
+  }
+
+  // ===========================
+  //      TEMPLATE HELPERS
+  // ===========================
+
+  trackColumn(index: number, col: ColumnDef): string {
+    const key: AnyValue = col?.prop;
+    return key != null && String(key).length ? String(key) : String(index);
+  }
+
+  selectAllCheckboxId(col: ColumnDef): string {
+    return `checkbox_select_all_${col.prop}`;
+  }
+
+  forcedSelectAllCheckboxId(col: ColumnDef): string {
+    return `checkbox_forced_select_all_${col.prop}`;
+  }
+
+  radioName(col: ColumnDef): string {
+    return `radio_${col.prop}`;
+  }
+
+  rowNumber(rowIndex: number): number {
+    return rowIndex + 1;
+  }
+
+  asBoolean(value: AnyValue): boolean {
+    return value === true;
+  }
+
+  cardInfoFromRow(col: ColumnDef, row: Indexable): Indexable | null {
+    if (!col?.transform) return null;
+    return this.asIndexableOrNull(col.transform(row));
+  }
+
+  cardPan(cardInfo: Indexable | null): string {
+    if (!cardInfo) return '';
+    const pan: AnyValue = cardInfo['pan'] ?? cardInfo['maskedPan'] ?? cardInfo['cardPan'];
+    return this.asString(pan);
+  }
+
+  cardTime(cardInfo: Indexable | null): string {
+    if (!cardInfo) return '';
+    const time: AnyValue =
+      cardInfo['time'] ??
+      cardInfo['expiry'] ??
+      cardInfo['expires'] ??
+      cardInfo['createdAt'] ??
+      cardInfo['date'];
+    return this.asString(time);
+  }
+
+  checkMark(value: AnyValue): string {
+    return this.coerceBoolean(value) ? '✓' : '';
+  }
+
+  expandState(row: Indexable): 'expanded' | 'collapsed' {
+    return row && row['expand'] ? 'expanded' : 'collapsed';
+  }
+
+  getBodyRowClass(row: Indexable): string[] | string {
+    if (this.isGroup(row)) {
+      return this.options.groupCellClass || 'dt-group-cell';
+    }
+    return this.getBodyRowClasses();
+  }
+
+  handleRowClick(row: Indexable, event: Event): void {
+    if (this.isGroup(row) || this.options.disableRowClick) return;
+    this.rowClick(row);
+  }
+
+  getCheckboxClass(): string {
+    return this.options.checkboxClass || 'checkbox-readonly';
+  }
+
+  getRadioClass(): string {
+    return this.options.radioClass || '';
+  }
+
+  getTooltipText(col: ColumnDef, row: Indexable): string {
+    return col.tooltip ? col.tooltip(row) : '';
+  }
+
+  getLoadingSpinnerClass(): string {
+    return this.options.loadingSpinnerClass || 'dt-loading-spinner';
+  }
+
+  getNoDataRowClass(): string {
+    return this.options.noDataRowClass || 'dt-no-data-row';
+  }
+
+  getTagBadgeClass(col: ColumnDef, value: AnyValue, row: Indexable): string {
+    const base: string = this.options.tagBadgeClass || 'dt-tag-badge';
+    const extra: string = col && col.tagClass ? col.tagClass(value, row) : '';
+    return `${base} ${extra}`.trim();
+  }
+
+  getTagArrayBadgeClass(col: ColumnDef, value: AnyValue, row: Indexable): string {
+    const base: string = this.options.tagArrayBadgeClass || 'dt-tag-array-badge';
+    const extra: string = col && col.tagClass ? col.tagClass(value, row) : '';
+    return `${base} ${extra}`.trim();
+  }
+
+  getActionButtonClass(action: ActionItem<Indexable>, mode: 'inline' | 'menu'): string {
+    if (action.class) return action.class;
+    if (action.isIcon || mode === 'menu') {
+      return this.options.actionIconButtonClass || 'dt-action-icon-btn';
+    }
+    return this.options.actionButtonClass || 'dt-action-btn';
+  }
+
+  getActionAriaLabel(action: ActionItem<Indexable>, row: Indexable): string | null {
+    return (
+      action.ariaLabel || this.getActionLabel(action) || this.getActionIconName(action, row) || null
+    );
+  }
+
+  getActionTitle(action: ActionItem<Indexable>): string | null {
+    return action.tooltip || null;
+  }
+
+  getActionImgAlt(action: ActionItem<Indexable>, row: Indexable): string {
+    return action.ariaLabel || this.getActionLabel(action) || '';
+  }
+
+  getActionLabelText(action: ActionItem<Indexable>): string {
+    return this.getActionLabel(action);
+  }
+
+  showActionLabel(action: ActionItem<Indexable>): boolean {
+    return !!this.getActionLabel(action);
+  }
+
+  showActionIcon(action: ActionItem<Indexable>, row: Indexable): boolean {
+    return !this.getActionLabel(action) && !!this.getActionIconName(action, row);
+  }
+
+  getCardLogoSrc(cardInfo: Indexable | null): string | null {
+    if (!cardInfo) return null;
+    const scheme: AnyValue = cardInfo['scheme'];
+    if (!scheme) return null;
+    return `/assets/img/${this.asString(scheme)}_logo.png`;
+  }
+
+  get showPaginationControl(): boolean {
+    return this.showPagination && !!this.pageInfo;
+  }
+
+  get hasRows(): boolean {
+    return this.source.length > 0;
+  }
+
+  get hasActions(): boolean {
+    return !!this.actions?.length;
+  }
+
+  getActionGroupClass(mode: 'inline' | 'menu'): string {
+    return mode === 'menu' ? 'dt-menu-actions' : 'dt-inline-actions';
+  }
+
+  getPercentFormat(col: ColumnDef): string {
+    return col.percentFormat || '1.2-5';
+  }
+
+  getNumberFormat(col: ColumnDef): string {
+    return col.numberFormat || '1.0-2';
+  }
+
+  getDateFormat(col: ColumnDef): string {
+    return col.dateFormat || 'MMM dd, yyyy';
+  }
+
+  getTimeFormat(col: ColumnDef): string {
+    return col.timeFormat || 'HH:mm:ss';
+  }
+
+  getCurrencyCode(col: ColumnDef): string {
+    return col.currencyCode || 'SAR';
+  }
+
+  isForcedAction(col: ColumnDef, row: Indexable): boolean {
+    return !!col?.handler?.(row);
+  }
+
+  getForcedValue(col: ColumnDef, row: Indexable, fallback: AnyValue): AnyValue {
+    return this.isForcedAction(col, row) ? col!.handler!(row) : fallback;
+  }
+
+  getForcedRadioName(col: ColumnDef, row: Indexable): string {
+    const suffix: string = this.isForcedAction(col, row) ? '_forced' : '';
+    return `radio_${col.prop}${suffix}`;
+  }
+
+  // ===========================
+  //          BEHAVIOR
+  // ===========================
+
+  rowClick(item: Indexable): void {
+    this.rowClicked.emit(item);
+  }
+
+  isActionHidden(action: ActionItem<Indexable>, row: Indexable): boolean {
+    if (!action) return true;
+    if (typeof action.hide === 'function') return action.hide(row);
+    return !!action.hide;
+  }
+
+  isActionDisabled(action: ActionItem<Indexable>, row: Indexable): boolean {
+    if (!action) return true;
+    if (typeof action.disabled === 'function') return action.disabled(row);
+    return !!action.disabled;
+  }
+
+  onActionClick(action: ActionItem<Indexable>, row: Indexable, event: Event): void {
+    event?.stopPropagation();
+    if (!action || this.isActionDisabled(action, row)) return;
+    action.handler?.(row, row, event);
+  }
+
+  getActionLabel(action: ActionItem): string {
+    if (action.isIcon && !action.text) return '';
+    const labelKey: string = action.text ?? (typeof action.id === 'string' ? action.id : '');
+    return labelKey ? this.translateKey(labelKey) : '';
+  }
+
+  getActionIconName(action: ActionItem<Indexable>, row: Indexable): string {
+    if (action.getIconName) return action.getIconName(row);
+    return action.iconName ?? '';
+  }
+
+  getIntegrityClass(item: Indexable): string {
+    if (!this.integrity || !item) return '';
+    return item[this.integrity.prop] === this.integrity.successValue
+      ? (this.integrity.successClass ?? '')
+      : (this.integrity.errorClass ?? '');
+  }
+
+  selectionChange(event: Event, prop: string, item: Indexable): void {
+    const target: HTMLInputElement = event.target as HTMLInputElement;
+    this.selectionChanged.emit({
+      initiator: prop,
+      value: item,
+      selected: target.checked,
+    });
+  }
+
+  isGroup(item: Indexable): boolean {
+    return typeof item === 'object' && item !== null && !!item['isGroupRow'];
+  }
+
+  // ===========================
+  //         DATA HELPERS
+  // ===========================
+
+  get(obj: Indexable, col: ColumnDef): AnyValue {
+    const raw: AnyValue = this.getByProp(obj, col.prop);
+    return col.transform ? col.transform(raw, obj) : raw;
+  }
+
+  getStatusPillLabelKey(col: ColumnDef, value: AnyValue, row: Indexable): string {
+    const key: string | Signal<string> | null | undefined = col.statusLabelKey
+      ? col.statusLabelKey(value, row)
+      : '';
+    return this.translateKey(key);
+  }
+
+  getByProp(obj: AnyValue, prop?: string): AnyValue {
+    if (!prop) return undefined;
+    const row: Indexable | null = this.asIndexable(obj);
+    if (!row) return undefined;
+    return getNestedValue(row, ...prop.split('.'));
+  }
+
+  sum(obj: Indexable, prop?: string, sumProp?: string): number {
+    const arr: AnyValue[] = this.asArray(this.getByProp(obj, prop));
+    if (!arr?.length) return 0;
+
+    let total: number = 0;
+    let item: AnyValue;
+    for (item of arr) {
+      const row: Indexable | null = this.asIndexable(item);
+      const raw: AnyValue = row ? this.getByProp(row, sumProp) : undefined;
+      const n: number = Number(raw);
+      if (Number.isFinite(n)) total += n;
+    }
+    return total;
+  }
+
+  count(obj: Indexable, prop?: string): number {
+    const arr: AnyValue[] = this.asArray(this.getByProp(obj, prop));
+    return arr?.length ? arr.length : 0;
+  }
+
+  getPercentage(value: AnyValue): number {
+    const n: number = Number(value);
+    return Number.isFinite(n) ? n / 100 : 0;
+  }
+
+  getColumnDisplay(col: ColumnDef, element: Indexable): ColumnDisplay {
+    return typeof col.display === 'function' ? col.display(element) : col.display;
+  }
+
+  selectAll(prop: string) {
+    this.allSelected.emit(prop);
+  }
+
+  dateCellClick(event: MouseEvent, col: ColumnDef) {
+    if (col.display === ColumnDisplay.Actions || col.display === ColumnDisplay.MenuActions) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
+  getSafeHtml(row: Indexable, col: ColumnDef): string {
+    const content: AnyValue = this.get(row, col);
+    if (!content) return '';
+    return this.sanitizer.sanitize(SecurityContext.HTML, String(content)) ?? '';
+  }
+
+  onPageChanged(event: { pageNumber: number; pageSize: number }): void {
+    this.pageChange.emit(event);
+  }
+
+  // ===========================
+  //    STATUS PILL HELPERS
+  // ===========================
+
+  getStatusPillClass(col: ColumnDef, value: AnyValue): string {
+    const prefix: string = col.statusClassPrefix?.trim() || 'dt-status-pill';
+    const v: string = String(value ?? '')
+      .trim()
+      .toLowerCase();
+    return v ? `${prefix} ${prefix}--${v}` : prefix;
+  }
+
+  toTitleCase(value: AnyValue): string {
+    const raw: string = String(value ?? '').trim();
+    if (!raw) return '';
+
+    if (!/[_-\s]/.test(raw)) {
+      return raw.length === 1 ? raw.toUpperCase() : raw.charAt(0).toUpperCase() + raw.slice(1);
+    }
+
+    const normalized: string = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!normalized) return '';
+
+    return normalized
+      .split(' ')
+      .filter(Boolean)
+      .map((word) => {
+        if (word.length === 1) return word.toUpperCase();
+        if (word.length <= 3 && word === word.toUpperCase()) return word;
+
+        const rest: string = word.slice(1);
+        const shouldNormalizeCase: boolean =
+          word === word.toUpperCase() || word === word.toLowerCase();
+        return shouldNormalizeCase
+          ? word.charAt(0).toUpperCase() + rest.toLowerCase()
+          : word.charAt(0).toUpperCase() + rest;
+      })
+      .join(' ');
+  }
+
+  private asIndexable(value: AnyValue): Indexable | null {
+    return typeof value === 'object' && value !== null ? (value as Indexable) : null;
+  }
+
+  asIndexableOrNull(value: AnyValue): Indexable | null {
+    return this.asIndexable(value);
+  }
+
+  asArray(value: AnyValue): AnyValue[] {
+    return Array.isArray(value) ? value : [];
+  }
+
+  asNumberOrNull(value: AnyValue): number | null {
+    const n: number = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  asDateValue(value: AnyValue): string | number | Date | null | undefined {
+    if (value instanceof Date) return value;
+    if (typeof value === 'string' || typeof value === 'number') return value;
+    if (value == null) return value;
+    return undefined;
+  }
+
+  asCurrencyValue(value: AnyValue): string | number | null | undefined {
+    if (typeof value === 'string' || typeof value === 'number') return value;
+    if (value == null) return value;
+    return undefined;
+  }
+
+  asText(value: AnyValue): string | null | undefined {
+    if (typeof value === 'string') return value;
+    if (value == null) return value;
+    return String(value);
+  }
+
+  asString(value: AnyValue): string {
+    return String(value ?? '');
+  }
+}

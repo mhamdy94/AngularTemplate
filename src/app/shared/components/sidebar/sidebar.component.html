@@ -1,0 +1,150 @@
+<aside
+  class="app-sidebar"
+  [ngClass]="asideClasses"
+>
+  <!-- Top -->
+  <div class="app-sidebar__top">
+    <div class="app-sidebar__brand" [class.is-collapsed]="collapsed">
+      <ng-content select="[sidebar-brand]"></ng-content>
+
+      @if (showTitleExpanded) {
+      <span class="app-sidebar__title">
+        {{ titleText }}
+      </span>
+      } @if (showTitleCollapsed) {
+      <span class="sr-only">{{ titleText }}</span>
+      }
+    </div>
+
+    @if (showToggle) {
+    <button
+      type="button"
+      class="app-sidebar__toggle"
+      (click)="onToggleCollapse()"
+      [attr.aria-label]="sidebarToggleLabel()"
+    >
+      @if (collapsed) {
+      <svg
+        class="app-sidebar__toggle-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+      } @else {
+      <svg
+        class="app-sidebar__toggle-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      }
+    </button>
+    }
+  </div>
+
+  <!-- Nav -->
+  <nav class="app-sidebar__nav">
+    <ng-container
+      *ngTemplateOutlet="navEntries; context: { $implicit: items, depth: 0, path: null }"
+    ></ng-container>
+  </nav>
+
+  <!-- Footer -->
+  @if (showFooter) {
+  <div class="app-sidebar__footer">
+    <ng-content></ng-content>
+  </div>
+  }
+
+  <!-- Recursive entries -->
+  <ng-template #navEntries let-entries let-depth="depth" let-path="path">
+    @for (entry of entries; track trackByLabel($index, entry)) { @let entryPath = buildPath(path,
+    entry.label);
+
+    <div class="app-sidebar__entry" [class.app-sidebar__entry--nested]="isNested(depth)">
+      <div class="app-sidebar__entry-header">
+        @if (entryHasRoute(entry)) {
+        <a
+          [routerLink]="entry.route"
+          routerLinkActive="is-active"
+          #rla="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: entryExact(entry) }"
+          class="app-sidebar__link"
+          [class.is-selected]="rla.isActive"
+          [class.is-disabled]="entry.disabled"
+          (click)="onEntryClick(entry)"
+        >
+          <span class="app-sidebar__icon">
+            @if (entryHasIcon(entry)) {
+            <icon
+              [icon-name]="entry.icon"
+              width="20"
+              height="20"
+              strokeWidth="1.75"
+              aria-hidden="true"
+            ></icon>
+            } @else {
+            <span class="app-sidebar__dot"></span>
+            }
+          </span>
+
+          @if (showEntryLabel()) {
+          <span class="app-sidebar__label">
+            {{ entryLabel(entry) }}
+          </span>
+
+          @if (entryHasBadge(entry)) {
+          <span class="app-sidebar__badge" [ngClass]="entry.badgeClass">
+            {{ entry.badge }}
+          </span>
+          } }
+        </a>
+        } @else { @if (showEntryLabel()) {
+        <div class="app-sidebar__section-label">
+          {{ entryLabel(entry) }}
+        </div>
+        } } @if (showEntryChildrenToggle(entry)) {
+        <button
+          type="button"
+          class="app-sidebar__group-toggle"
+          (click)="toggleGroup(entryPath, $event)"
+          [attr.aria-label]="groupToggleLabelFor(entry, entryPath)"
+          [attr.aria-expanded]="isGroupExpanded(entryPath)"
+        >
+          <svg
+            class="app-sidebar__group-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            [class.is-open]="isGroupExpanded(entryPath)"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        }
+      </div>
+
+      @if (shouldRenderChildren(entry, entryPath)) {
+      <div class="app-sidebar__children" [class.is-collapsed]="collapsed">
+        <ng-container
+          *ngTemplateOutlet="
+            navEntries;
+            context: { $implicit: entry.children, depth: nextDepth(depth), path: entryPath }
+          "
+        ></ng-container>
+      </div>
+      }
+    </div>
+    }
+  </ng-template>
+</aside>
